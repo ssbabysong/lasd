@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>南加州十日 · 建筑手记</title>
-<meta name="description" content="2026.12.23 – 2027.01.01 洛杉矶 · 圣地亚哥 · 洛杉矶 自驾，按心情挑地点的建筑摄影手记。">
+<meta name="description" content="2026.12.23 – 2027.01.01 洛杉矶 · 约书亚树 · 圣地亚哥 自驾，按心情挑地点的建筑摄影手记。">
 <meta name="theme-color" content="#F3EFE7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110F" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -271,8 +271,9 @@ footer{color:var(--muted);font-size:13px;line-height:1.85;margin:40px 0 0;paddin
   <div class="hero-mid">
     <div>
       <h1>南加州<span class="l2">十日建筑手记 <i>by car</i></span></h1>
-      <div class="route" aria-label="路线：洛杉矶 4 晚，圣地亚哥 4 晚，洛杉矶 1 晚">
+      <div class="route" aria-label="路线：洛杉矶 4 晚，途经约书亚树，圣地亚哥 4 晚，洛杉矶 1 晚">
         <div class="rs"><b>LA</b><span>4 晚</span></div><div class="seg-l"><small>2.5h</small></div>
+        <div class="rs"><b>JT</b><span>途经</span></div><div class="seg-l"><small>3h</small></div>
         <div class="rs"><b>SD</b><span>4 晚</span></div><div class="seg-l"><small>2.5h</small></div>
         <div class="rs"><b>LA</b><span>1 晚</span></div><div class="seg-l"><small>1h</small></div>
         <div class="rs"><b>LAX</b><span>还车</span></div>
@@ -333,13 +334,6 @@ footer{color:var(--muted);font-size:13px;line-height:1.85;margin:40px 0 0;paddin
   </section>
 
   <section class="qa">
-    <article>
-      <span class="mono" style="color:var(--muted)">Q · 你问过</span>
-      <h4>Sawdust 艺术节还去得上吗？</h4>
-      <p>冬季场（Winter Fantasy）往年在圣诞前的周末结束，12/27 从洛杉矶开去圣地亚哥时会路过 Laguna Beach，大概率已经收摊。我先把它放进 12/27 的备选里，默认不选。</p>
-      <p>如果今年延期了：935 Laguna Canyon Rd，停 Lot 16 坐免费 trolley；成人 $12，6–12 岁 $5；180+ 艺术家摊位、3 个舞台；3 个免费 studio 进门先约时间；11:15 第一场木偶戏；待到傍晚看灯串。</p>
-      <p class="verdict">出发前一周去官网看一眼日期就行。</p>
-    </article>
   </section>
 
   <footer>
@@ -411,7 +405,7 @@ const T={
  food:{n:'美食',c:'--food',d:'早午餐、咖啡、市场和夜宵，一路吃过去。'},
  shop:{n:'逛街',c:'--shop',d:'买手店、香氛和设计小店，拿灵感也拿战利品。'}
 };
-const CITY={la:{n:'洛杉矶',c:'--la'},sd:{n:'圣地亚哥',c:'--sd'}};
+const CITY={la:{n:'洛杉矶',c:'--la'},jt:{n:'约书亚树',c:'--jt'},sd:{n:'圣地亚哥',c:'--sd'}};
 
 /* P: n name, s short map label, a creator, y year, m materials, k sketch, tags, day, t time, dur hours,
    la/dt LA map coords, mp+ll SD map (lat,lon), d desc, sh shot tip, pk parking, h hours, q maps query,
@@ -467,11 +461,15 @@ const P={
  erewhon:{s:'Erewhon',zone:'Silver Lake',n:'Erewhon Silver Lake',a:'加州超市',k:'mkt',tags:['food'],day:'1227',t:'15:30',dur:.6,la:[254,77],d:'博主最常来的一家，奇亚籽和奶昔很好喝。店在坡上，边吃边能看到远处的天文台。',sh:'拿着奶昔把天文台放进背景。',pk:'超市停车场',h:'营业时间请确认',q:'Erewhon Silver Lake',def:0,cs:'Erewhon market',ax:1},
  sonmari:{s:'Sonmari',zone:'Silver Lake',n:'Sonmari',a:'手卷',k:'taco',tags:['food'],day:'1231',t:'18:00',dur:1.2,la:[254,77],d:'漂亮的手卷饭，还有海胆吐司。',sh:'吧台上手卷递过来的瞬间。',pk:'路边停车',h:'晚餐建议提前订位',q:'Sonmari Los Angeles',def:0,cs:'temaki hand roll sushi',ax:1},
 
- nhm:{s:'自然史',lo:[-11,16,'end'],n:'洛杉矶自然历史博物馆',a:'Beaux-Arts 圆厅 · CO Architects 玻璃展亭',y:'1913',m:'大理石圆顶、玻璃、鲸鱼骨架',k:'nhm',tags:['arch'],day:'1227',t:'09:30',dur:1.5,la:[240,142],d:'百年老馆的大理石圆顶大厅，加上 2013 年玻璃展亭里悬挂的鲸鱼骨架，新旧对照。',sh:'在玻璃展亭外往里拍鲸骨的轮廓。',pk:'博物馆停车场',h:'通常 9:30–17:00',q:'Natural History Museum of Los Angeles County',def:1,w:'Natural_History_Museum_of_Los_Angeles_County',cs:'Natural History Museum of Los Angeles County building'},
- republique:{s:'République',lo:[10,-6,'start'],n:'République 早餐',a:'Roy Seldon Price · 卓别林建的楼',y:'1928',m:'西班牙复兴式庭院、砖墙、喷泉',k:'brunch',tags:['food','arch'],day:'1227',t:'08:00',dur:1,la:[193,104],d:'卓别林 1928 年请建筑师建的西班牙风格老楼，后来是传奇的 Campanile 餐厅和 La Brea Bakery，现在的 République 保留了砖墙和中庭喷泉。前面是可以直接点单的面包咖啡区，早餐不用预约。吃完去自然史博物馆约 20 分钟，离 LACMA 只有几个路口。',sh:'从门口往里拍拱廊、中庭和天窗光。',pk:'La Brea Ave 路边咪表或后面的停车场',h:'早餐/午餐 8:00–14:00（以官网为准）· 节日前后请确认',q:'République, 624 S La Brea Ave, Los Angeles',def:1,cs:'Republique restaurant La Brea',zone:'Miracle Mile'},
- lacma:{s:'LACMA',lo:[-11,16,'end'],n:'LACMA · David Geffen Galleries',a:'Peter Zumthor',y:'2026',m:'清水混凝土、玻璃',k:'lacma',tags:['art','arch'],day:'1227',t:'11:15',dur:2.3,la:[185,98],d:'Zumthor 在美国的第一座建成作品，整层高架展厅横跨 Wilshire 大道。旁边还有 Renzo Piano 的两座展馆。',sh:'从桥下仰拍混凝土横梁切开天空。',pk:'LACMA Pritzker 停车场',h:'周三、圣诞闭馆 · 以官网为准',q:'LACMA, Wilshire Blvd',def:1,bk:'LACMA 门票（12/27）',w:'Los_Angeles_County_Museum_of_Art'},
+ tramway:{s:'Palm Springs',sug:1,mp:'jt',ll:[33.8406,-116.5524],lo:[10,-10,'start'],n:'Palm Springs 游客中心',a:'Albert Frey & Robson Chambers',y:'1965',m:'双曲抛物面屋顶、钢、玻璃',k:'tower',tags:['arch','spot'],day:'1227',t:'11:15',dur:.7,la:[396,96],d:'沙漠中世纪现代主义的代表作，原本是缆车站下面的加油站，屋顶像一片翘起的翅膀。去约书亚树的路上顺路停一下，要用 15–20 分钟。',sh:'站在路对面用广角拍整片翘起的屋顶和背后的山。',pk:'游客中心门口停车场',h:'通常白天开放，节假日请确认',q:'Palm Springs Visitor Center, 2901 N Palm Canyon Dr',def:0,w:'Tramway_Gas_Station'},
+ keys:{s:'Keys View',sug:1,mp:'jt',ll:[33.9268,-116.1873],n:'Keys View 日落',a:'约书亚树国家公园',k:'sunset',tags:['coast','spot'],day:'1227',t:'16:15',dur:.8,d:'公园里海拔最高的观景点之一，往下能看到整个 Coachella 山谷和 San Jacinto 雪山。从洛杉矶开过来，傍晚在这里看日落（约 16:40），看完直接开去圣地亚哥。',sh:'日落后山谷里会一层层泛蓝，再多等 15 分钟。',pk:'观景点停车场',h:'全天 · 公园门票每车 $35（7 天有效）',q:'Keys View, Joshua Tree National Park',def:1,bk:'约书亚树国家公园门票（每车 $35，可在官网或门口买）',cs:'Keys View Joshua Tree'},
+ cholla:{s:'Cholla',sug:1,mp:'jt',ll:[33.9254,-115.9289],n:'Cholla 仙人掌园',a:'约书亚树国家公园',k:'cactus',tags:['spot','coast'],day:'1227',t:'13:15',dur:.8,d:'成千上万株泰迪熊仙人掌，这次是中午到，没赶上日出，但仙人掌的刺在阳光下照样发亮。沿着木栈道走一圈不到半小时。',sh:'压低机位，让太阳躲在仙人掌后面拍逆光轮廓。千万别碰，刺会粘在身上。',pk:'路边停车场',h:'全天',q:'Cholla Cactus Garden, Joshua Tree National Park',def:1,w:'Cholla_Cactus_Garden',cs:'Cholla Cactus Garden Joshua Tree'},
+ skull:{s:'Skull Rock',sug:1,mp:'jt',ll:[34.0055,-116.0596],lo:[10,-10,'start'],n:'Skull Rock 与巨石阵',a:'约书亚树国家公园',k:'rock',tags:['spot'],day:'1227',t:'11:45',dur:.6,d:'风化出两个“眼窝”的巨石，就在公园主路边。周围是成片的约书亚树和圆滚滚的花岗岩，',sh:'中午光线偏硬，找个角度让眼窝有阴影。',pk:'路边小停车场',h:'全天',q:'Skull Rock, Joshua Tree National Park',def:1,cs:'Skull Rock Joshua Tree'},
 
- sawdust:{s:'Sawdust',n:'Sawdust 艺术节',a:'Laguna Beach · 冬季场',k:'gallery',tags:['art','shop'],day:'1227',t:'14:45',dur:1.5,d:'935 Laguna Canyon Rd。180+ 艺术家摊位、3 个舞台、3 个免费 studio（进门先约时间）；11:15 第一场木偶戏；建议待到傍晚看灯串。成人 $12，6–12 岁 $5。',sh:'傍晚灯串亮起时拍摊位间的小路。',pk:'停 Lot 16，坐免费 trolley',h:'往年在圣诞前的周末结束',q:'Sawdust Art Festival, 935 Laguna Canyon Rd, Laguna Beach',def:0,flag:'往年冬季场在圣诞前的周末就结束了，12/27 大概率赶不上。出发前查官网日期。',cs:'Sawdust Art Festival Laguna Beach'},
+ nhm:{s:'自然史',lo:[-11,16,'end'],n:'洛杉矶自然历史博物馆',a:'Beaux-Arts 圆厅 · CO Architects 玻璃展亭',y:'1913',m:'大理石圆顶、玻璃、鲸鱼骨架',k:'nhm',tags:['arch'],day:'1227',t:'09:30',dur:1.5,la:[240,142],d:'百年老馆的大理石圆顶大厅，加上 2013 年玻璃展亭里悬挂的鲸鱼骨架，新旧对照。',sh:'在玻璃展亭外往里拍鲸骨的轮廓。',pk:'博物馆停车场',h:'通常 9:30–17:00',q:'Natural History Museum of Los Angeles County',def:0,w:'Natural_History_Museum_of_Los_Angeles_County',cs:'Natural History Museum of Los Angeles County building'},
+ republique:{s:'République',lo:[10,-6,'start'],n:'République 早餐',a:'Roy Seldon Price · 卓别林建的楼',y:'1928',m:'西班牙复兴式庭院、砖墙、喷泉',k:'brunch',tags:['food','arch'],day:'1227',t:'07:30',dur:1,la:[193,104],d:'卓别林 1928 年请建筑师建的西班牙风格老楼，后来是传奇的 Campanile 餐厅和 La Brea Bakery，现在的 République 保留了砖墙和中庭喷泉。前面是可以直接点单的面包咖啡区，早餐不用预约。吃完去自然史博物馆约 20 分钟，离 LACMA 只有几个路口。',sh:'从门口往里拍拱廊、中庭和天窗光。',pk:'La Brea Ave 路边咪表或后面的停车场',h:'早餐/午餐 8:00–14:00（以官网为准）· 节日前后请确认',q:'République, 624 S La Brea Ave, Los Angeles',def:1,cs:'Republique restaurant La Brea',zone:'Miracle Mile'},
+ lacma:{s:'LACMA',lo:[-11,16,'end'],n:'LACMA · David Geffen Galleries',a:'Peter Zumthor',y:'2026',m:'清水混凝土、玻璃',k:'lacma',tags:['art','arch'],day:'1227',t:'11:15',dur:2.3,la:[185,98],d:'Zumthor 在美国的第一座建成作品，整层高架展厅横跨 Wilshire 大道。旁边还有 Renzo Piano 的两座展馆。',sh:'从桥下仰拍混凝土横梁切开天空。',pk:'LACMA Pritzker 停车场',h:'周三、圣诞闭馆 · 以官网为准',q:'LACMA, Wilshire Blvd',def:0,bk:'LACMA 门票（12/27）',w:'Los_Angeles_County_Museum_of_Art'},
+
  delmar:{s:'Del Mar',mp:'sd',ll:[32.9590,-117.2660],lo:[10,4,'start'],n:'Del Mar 海崖步道',a:'Sea Cliff Coastal Trail',k:'cliff',tags:['coast','spot'],day:'1228',t:'12:00',dur:.8,d:'居民区边上的海崖步道，一侧是海岸线，能看到沙滩、海浪，火车就贴着悬崖开过去。紫色花是季节性的，冬天大概看不到。去 UCSD 的路上顺路。',sh:'等火车开过时，把铁轨、悬崖和海放进同一张。注意别走上铁轨。',pk:'附近居民区路边停车',h:'白天',q:'Sea Cliff Coastal Trail, Del Mar',def:0,cs:'Del Mar California beach',ax:1},
  temple:{s:'摩门圣殿',mp:'sd',ll:[32.8667,-117.2186],lo:[10,4,'start'],n:'圣地亚哥加利福尼亚圣殿',a:'William S. Lewis Jr.',y:'1993',m:'通体白色、双尖塔',k:'cath',tags:['arch','spot'],day:'1228',t:'13:30',dur:.3,d:'就在 5 号公路边，整座建筑通体雪白，两座尖塔直冲云霄，哥特式轮廓配现代工艺，开车经过很难不注意到。只能看外观。去 UCSD 时顺路停一下。',sh:'在 Charmant Dr 一侧用长焦拍双尖塔和蓝天。',pk:'周边路边停车',h:'不对外开放内部（笔记说 2025 年底前在装修），外观随时可看',q:'San Diego California Temple, 7474 Charmant Dr',def:1,w:'San_Diego_California_Temple'},
  geisel:{s:'Geisel',zone:'UCSD',sug:1,mp:'sd',ll:[32.8812,-117.2376],lo:[10,4,'start'],n:'Geisel 图书馆',a:'William Pereira',y:'1970',m:'清水混凝土、玻璃',k:'geisel',tags:['arch','spot','film'],day:'1228',t:'14:00',dur:.6,d:'UCSD 校园里那座像倒立金字塔、又像降落飞船的粗野主义图书馆，以苏斯博士命名，笔记说也是《盗梦空间》的取景地。外观随时可以看。',sh:'走到楼正下方，用广角往上拍层层外挑的混凝土。',pk:'Hopkins Parking Structure（校园访客停车，按小时计费），车停这里步行逛完三站',h:'每天开放，周末开门较晚；年末寒假内部可能不开，外观随时可看',q:'Geisel Library, 9500 Gilman Dr, La Jolla',def:1,w:'Geisel_Library'},
@@ -487,7 +485,7 @@ const P={
 
  balboa:{s:'Balboa',mp:'sd',ll:[32.7341,-117.1446],lo:[-10,4,'end'],n:'Balboa Park 加州塔',a:'Bertram Goodhue',y:'1915',m:'西班牙殖民复兴风格、彩色瓷砖穹顶',k:'tower',tags:['arch','art','film'],day:'1229',t:'09:30',dur:1.2,d:'1915 年博览会留下的一整片西班牙复兴风格建筑群，加州塔和洛杉矶中央图书馆是同一位建筑师。《继承者们》在这里取景。笔记说“必打卡，但打一次就够”，走得快一小时就逛完。',sh:'植物馆木格穹顶前的睡莲池，早上无风时倒影最完整。',pk:'公园内多个免费停车场',h:'户外全天，各博物馆开放时间不同',q:'California Tower, Balboa Park',def:1,w:'Balboa_Park_(San_Diego)'},
  oldtown:{s:'Old Town',mp:'sd',ll:[32.7549,-117.1970],lo:[-10,-8,'end'],n:'Old Town 老城',a:'Old Town San Diego 州立历史公园',y:'1827',m:'土坯房、墨西哥风格院落',k:'pink',tags:['arch','food','shop'],day:'1229',t:'11:00',dur:1.5,d:'加州最早的定居点之一，墨西哥风格的土坯建筑、彩色小店和餐厅，常有现场音乐，适合边逛边吃，午饭就吃墨西哥菜。',sh:'彩色剪纸彩旗下的土坯墙和院子。',pk:'Old Town 交通中心附近停车场',h:'历史公园白天开放，商店餐厅节日期间可能提前打烊',q:'Old Town San Diego State Historic Park',def:1,w:'Old_Town_San_Diego_State_Historic_Park'},
- italy:{s:'Little Italy',sug:1,mp:'sd',ll:[32.7237,-117.1690],lo:[-10,14,'end'],n:'Little Italy',a:'圣地亚哥小意大利',k:'mkt',tags:['food','spot'],day:'1227',t:'18:00',dur:1.2,d:'街口的霓虹招牌、意式咖啡和各种餐厅，从 Westin 走路 5 分钟。到圣地亚哥的第一晚放完行李就来这里吃晚饭，不用再开车。',sh:'站在 India St 路口拍霓虹招牌。',pk:'街区路边咪表或停车楼',h:'餐厅照常营业',q:'Little Italy, San Diego',def:1,w:'Little_Italy,_San_Diego'},
+ italy:{s:'Little Italy',sug:1,mp:'sd',ll:[32.7237,-117.1690],lo:[-10,14,'end'],n:'Little Italy',a:'圣地亚哥小意大利',k:'mkt',tags:['food','spot'],day:'1227',t:'20:45',dur:1.2,d:'街口的霓虹招牌、意式咖啡和各种餐厅，从 Westin 走路 5 分钟。约书亚树开回来会很晚，到酒店放完行李走过来还能赶上晚饭，不用再开车；太累就在酒店吃。',sh:'站在 India St 路口拍霓虹招牌。',pk:'街区路边咪表或停车楼',h:'餐厅照常营业',q:'Little Italy, San Diego',def:0,w:'Little_Italy,_San_Diego'},
  sdlib:{s:'中央图书馆',sug:1,mp:'sd',ll:[32.7083,-117.1536],lo:[0,17,'middle'],n:'圣地亚哥中央图书馆',a:'Rob Wellington Quigley',y:'2013',m:'钢网格穹顶、混凝土',k:'dome',tags:['arch','spot'],day:'1229',t:'13:30',dur:1,d:'顶上是一个镂空的钢网格穹顶，9 楼阅览室和露台能看到整个市中心和海湾。',sh:'在顶层露台从穹顶下面往上拍网格。',pk:'图书馆地下停车场',h:'节日期间可能提前闭馆，元旦闭馆',q:'San Diego Central Library',def:1,w:'San_Diego_Central_Library'},
  hdc:{s:'Hotel del',sug:1,mp:'sd',ll:[32.6809,-117.1784],lo:[-10,4,'end'],n:'Hotel del Coronado',a:'James & Merritt Reid',y:'1888',m:'维多利亚式木构、红色尖顶',k:'hotel',tags:['arch','coast'],day:'1229',t:'15:00',dur:1.8,d:'1888 年的维多利亚式海滨酒店，红色尖顶在沙滩上特别显眼，玛丽莲·梦露在这里拍过《热情似火》。冬天大堂会有圣诞树。之后在 Coronado 海滩看今年最后一次日落。',sh:'走到沙滩上，回头拍红尖顶和棕榈。',pk:'酒店付费停车或周边路边',h:'公共区域全天',q:'Hotel del Coronado',def:1,w:'Hotel_del_Coronado'},
  skyline:{s:'天际线',mp:'sd',ll:[32.7240,-117.1950],lo:[-10,-8,'end'],n:'San Diego Skyline Viewpoint',a:'海湾对岸看市中心',k:'city',tags:['night','spot'],day:'1229',t:'17:15',dur:.8,d:'市中心高楼、海湾和桥梁构成的天际线，夜晚灯光亮起后更有氛围。从 Coronado 回来顺路，蓝调时刻最好看，离 Westin 也不远。',sh:'三脚架或稳住手机，拍海面上高楼灯光的倒影。',pk:'观景点旁停车',h:'全天',q:'San Diego Skyline Viewpoint',def:1,cs:'San Diego skyline night from Harbor Island'},
@@ -500,7 +498,7 @@ const D=[
  {id:'1224',d:'24',w:'周四',note:'平安夜',city:'la',no:'01',title:'市中心漫步',map:'dt',cur:'按那条 DTLA citywalk 走：教堂 10 点前就开，接着是音乐厅、美术馆、缆车和老市场。车停一次，全程步行。平安夜场馆可能提前关门，越早越稳。<br>想换口味：下午跳过书店和图书馆，开 5 分钟去 Arts District 喝咖啡、逛买手店和画廊。'},
  {id:'1225',d:'25',w:'周五',note:'圣诞节',city:'la',no:'02',title:'机位日',map:'la',cur:'圣诞当天博物馆大多闭馆，但户外机位都在。从棕榈大道和好莱坞招牌开始，一路往西开到海边看日落，晚上回来拍亮灯的 Urban Light。'},
  {id:'1226',d:'26',w:'周六',city:'la',no:'03',title:'古罗马与白色山城',map:'la',cur:'一座古罗马别墅，一座白色现代主义，中间可以插一段马里布海岸。两馆当天停车通用。<br>晚上是这趟最难订的一顿：n/naka 只开周三到周六，这一天是唯一稳妥的机会。'},
- {id:'1227',d:'27',w:'周日',city:'la',no:'04',title:'告别洛杉矶，一路向南',map:'la',sdLeg:'out',cur:'早上退房，先去卓别林盖的老楼里吃 République 的早餐，再看自然史和 LACMA（周日开门）。13:30 前出发往南开约 2–2.5 小时（圣诞周的 I-5 会慢，留足时间），到圣地亚哥先去 Westin 放行李，晚饭走路 5 分钟去 Little Italy。<br>想慢一点：跳过两座馆，换成 Silver Lake 早午餐和小店，12:30 前出发。路过 Laguna Beach 想碰碰运气看 Sawdust，见页尾问答。'},
+ {id:'1227',d:'27',w:'周日',city:'la',no:'04',title:'穿过沙漠，一路向南',map:'la',sdLeg:'out',cur:'这天是整趟最长的一天，不过夜：早上退房，先吃 République 的早餐，8:30 前出发往东开约 2.5 小时进约书亚树，中午看 Skull Rock，再去 Cholla，傍晚在 Keys View 等日落（约 16:40），然后开约 3 小时到圣地亚哥，大约 20:00–20:30 到 Westin。全天开车约 6 小时，圣诞周 I-10 和 I-15 都可能堵，建议整天留余量。<br>自然史和 LACMA 这天放不进来，留在“今天也可以加”里，想看就把它们换到别的天。路上想看沙漠现代主义，可以在 Palm Springs 游客中心停 15–20 分钟。'},
  {id:'1228',d:'28',w:'周一',city:'sd',no:'05',title:'悬崖、混凝土与山顶日落',map:'sd',cur:'上午去 Torrey Pines 保护区看悬崖和海，中午顺路在 Del Mar 的海崖步道等火车，下午先看一眼白色的摩门圣殿，然后车停 UCSD 的 Hopkins 停车楼，步行看 Geisel、AP&M 和楼顶的小房子，傍晚上 Mt Soledad 看日落，运气好有云海。<br>Salk 只在周三到周五上午开放，放在 12/30。'},
  {id:'1229',d:'29',w:'周二',city:'sd',no:'06',title:'老城、穹顶与红尖顶',map:'sd',cur:'Balboa Park 一小时就够，接着去 Old Town 吃墨西哥菜（想吃意大利菜就换到 Little Italy）。下午登上中央图书馆的钢穹顶，再过桥去 Coronado，在 Hotel del 前看日落，回来时在海湾边拍亮灯的天际线。'},
  {id:'1230',d:'30',w:'周三',city:'sd',no:'07',title:'Kahn 的广场，然后一路海岸',map:'sd',cur:'上午去 Salk 朝圣（要提前两周预约），中午去隔壁 La Jolla Cove 看海狮、吃午饭，下午到 Point Loma，先上 Cabrillo 看海湾全景，再去 Sunset Cliffs 等日落。<br>笔记里的 Millennia 油菜花（3 月底）和 South Lake Park 紫色花海（4 月）季节对不上，这次没放进来。'},
@@ -514,7 +512,7 @@ const H={
  h_hilton:{seg:'la2',city:'la',n:'Hilton Los Angeles/Universal City',a:'Universal City · 555 Universal Hollywood Dr',k:'hotel',tags:['arch'],d:'在环球影城旁边。去华纳兄弟影城约 10 分钟，格里菲斯天文台约 20 分钟，Pasadena 约 25 分钟，LAX 约 35–60 分钟（看路况）。',why:'最后一晚在山谷这边，12/31 傍晚去 Pasadena 和天文台、1/1 早上去华纳都顺路。',pk:'酒店停车，费用以酒店为准',q:'Hilton Los Angeles/Universal City, 555 Universal Hollywood Dr, Universal City',cs:'Hilton Universal City'}
 };
 const NIGHT={'1223':'la1','1224':'la1','1225':'la1','1226':'la1','1227':'sd','1228':'sd','1229':'sd','1230':'sd','1231':'la2'};
-const SUN={la:[6.97,16.83],sd:[6.83,16.87]};
+const SUN={la:[6.97,16.83],jt:[6.75,16.67],sd:[6.83,16.87]};
 
 /* ---------- state ---------- */
 const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -649,6 +647,12 @@ const MAPS={
  dt:{vb:[320,320],n:'市中心',base:()=>`<rect width="320" height="320" fill="var(--card)"/>
   <g stroke="var(--line)" stroke-width="1"><path d="M0,40 L320,120M0,120 L320,200M0,200 L320,280M60,0 L0,320M150,0 L90,320M240,0 L180,320M320,40 L270,320"/></g>
   <text x="196" y="314" font-size="10" fill="var(--muted)">Downtown LA · 步行</text>`},
+ jt:{vb:[400,240],n:'沙漠',proj:([la,lo])=>[(lo+116.62)/.80*400,(34.18-la)/.40*240],base:()=>`<rect width="400" height="240" fill="var(--card)"/>
+  <path d="M120,70 C170,40 260,45 330,70 C380,90 392,140 380,190 C330,200 250,190 200,170 C150,150 110,110 120,70Z" fill="color-mix(in srgb,var(--jt) 16%,transparent)"/>
+  <path d="M0,214 C80,200 140,190 220,200 S340,214 400,206" stroke="var(--line)" stroke-width="2" fill="none"/>
+  <path d="M60,200 C90,120 130,40 150,28 L300,28" stroke="var(--line)" stroke-width="1" fill="none"/>
+  <text x="150" y="20" font-size="10" fill="var(--muted)">Joshua Tree 镇</text><text x="270" y="20" font-size="10" fill="var(--muted)">29 Palms</text>
+  <text x="300" y="232" font-size="10" fill="var(--muted)">I-10</text><text x="235" y="128" font-size="10" fill="var(--muted)" opacity=".8">国家公园</text>`},
  sd:{vb:[300,360],n:'圣地亚哥',proj:([la,lo])=>[(lo+117.30)/.18*300,(32.97-la)*1142.86],base:()=>`<rect width="300" height="360" fill="var(--card)"/><g transform="translate(0,34)">
   <path d="M0,-34 L55,-34 L63,0 L78,57 L33,103 L33,120 L70,160 L80,200 L75,217 L72,251 L100,309 L167,303 L217,306 L250,330 L0,330Z" fill="color-mix(in srgb,var(--coast) 20%,transparent)"/>
   <path d="M183,234 L225,251 L242,274 L275,309 L290,330 L262,330 L233,291 L183,280 L125,269 L125,246Z" fill="color-mix(in srgb,var(--coast) 20%,transparent)"/>
@@ -657,7 +661,7 @@ const MAPS={
 };
 function coord(k,key){const p=P[k];if(key==='la'||key==='dt')return p[key]||null;const m=MAPS[key];return p.mp===key&&p.ll?m.proj(p.ll).map(v=>Math.round(v)):null}
 const dayStops=id=>KEYS.filter(k=>P[k].day===id).sort((a,b)=>P[a].t.localeCompare(P[b].t));
-function mapsFor(stops){return ['dt','la','sd'].filter(m=>stops.some(k=>coord(k,m)))}
+function mapsFor(stops){return ['dt','la','jt','sd'].filter(m=>stops.some(k=>coord(k,m)))}
 function renderMap(){
  const day=D[cur],box=$('map');if(!box)return;const m=MAPS[mapMode],[W,H]=m.vb;
  const stops=dayStops(day.id).filter(k=>pick[k]);
@@ -666,9 +670,10 @@ function renderMap(){
  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${day.title}路线图">${m.base()}`;
  KEYS.forEach(k=>{const c=coord(k,mapMode);if(c&&!used.has(c.join())){used.add(c.join());svg+=`<circle cx="${c[0]}" cy="${c[1]}" r="3" fill="var(--muted)" opacity=".35"/>`}});
  if(pts.length>1)svg+=`<path d="M${pts.map(x=>x.c.join(',')).join(' L')}" fill="none" stroke="var(--c)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" ${mapMode!=='dt'?'stroke-dasharray="7 6"':''}/>`;
- if(mapMode==='la'&&day.sdLeg==='out'){const l=pts.length?pts[pts.length-1].c:[185,98];svg+=`<path d="M${l[0]},${l[1]} Q330,150 396,214" fill="none" stroke="var(--sd)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><text x="392" y="206" text-anchor="end" font-size="11" fill="var(--muted)">→ 圣地亚哥</text>`}
+ if(mapMode==='la'&&day.sdLeg==='out'){const l=pts.length?pts[pts.length-1].c:[185,98];svg+=`<path d="M${l[0]},${l[1]} Q300,92 396,72" fill="none" stroke="var(--jt)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><text x="392" y="64" text-anchor="end" font-size="11" fill="var(--muted)">→ 约书亚树</text>`}
+ if(mapMode==='jt'&&day.sdLeg==='out')svg+=`<text x="8" y="236" font-size="11" fill="var(--muted)">← 圣地亚哥 约 3h</text>`;
  if(mapMode==='la'&&day.sdLeg==='in')svg+=`<text x="392" y="224" text-anchor="end" font-size="11" fill="var(--muted)">← 从圣地亚哥开回来</text>`;
- if(mapMode==='sd'&&day.sdLeg)svg+=`<text x="8" y="14" font-size="11" fill="var(--muted)">${day.sdLeg==='out'?'↑ 从洛杉矶开来':'↑ 去洛杉矶'} 约 2–2.5h</text>`;
+ if(mapMode==='sd'&&day.sdLeg)svg+=`<text x="8" y="14" font-size="11" fill="var(--muted)">${day.sdLeg==='out'?'↑ 从约书亚树开来 约 3h':'↑ 去洛杉矶 约 2–2.5h'}</text>`;
  pts.forEach((x,n)=>{const p0=P[x.ks[0]],dtl=mapMode==='la'&&x.c.join()==='269,107';
   const lab=dtl?'DTLA':(x.ks.length>1&&p0.zone?p0.zone+' · '+x.ks.length:p0.s);const on=sel&&x.ks.includes(sel);
   const right=x.c[0]>W-100,edge=x.c[0]<20;let tx=right?x.c[0]-11:x.c[0]+11,an=right?'end':'start',ty=x.c[1]<30?x.c[1]+20:x.c[1]-10;
