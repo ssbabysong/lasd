@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://en.wikipedia.org" crossorigin>
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F7F1E6; --card:#FFFCF6; --ink:#1E2B22; --muted:#667267; --line:#DCD3BF; --shade:rgba(30,43,34,.14);
@@ -353,12 +353,56 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .hero>.mono:last-child{color:rgba(255,246,224,.75)!important}
 @media (max-width:819px){.hero .slide{max-height:56vh;aspect-ratio:4/5}}
 @media (prefers-reduced-motion:reduce){.hero::after,body::before{animation:none}}
+
+/* ---------- compact header, cuter type ---------- */
+:root{--disp:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;--serif:"Noto Sans SC","PingFang SC",sans-serif;--latin:"Nunito","Noto Sans SC",sans-serif;--sans:"Nunito","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--mono:"Nunito","Noto Sans SC",sans-serif}
+.mono{text-transform:none;letter-spacing:.04em;font-size:12px;font-weight:700}
+.hero{min-height:0;display:block;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 16px}
+.hero-top{font-size:12px;letter-spacing:.08em;padding-bottom:8px}
+.hero-mid{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:16px 0 8px}
+.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(40px,9vw,68px);line-height:1.05;letter-spacing:.03em;text-shadow:none}
+.hero h1 .l2{font-size:.4em;margin-top:.45em;letter-spacing:.04em}
+.hero h1 .l2 i{font-family:var(--latin);font-style:normal;font-weight:800;font-size:.85em}
+.route{margin-top:14px;gap:6px}
+.route .rs b{font-family:var(--latin);font-weight:800;font-size:22px}
+.flights{margin-top:12px}
+.flight{font-size:11px;padding:5px 10px}
+.hero .slide{width:clamp(104px,20vw,190px);max-height:none;aspect-ratio:1;border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 0 5px rgba(240,194,74,.25),0 14px 30px -14px rgba(0,0,0,.6)}
+.hero .slide-cap{display:none}
+.hero>.mono:last-child{margin-top:6px;font-size:12px}
+@media (max-width:819px){.hero .slide{max-height:none;aspect-ratio:1}}
+.hero::before{background:linear-gradient(180deg,#14452D 0,#0E2E20 100%);border-bottom:4px solid var(--gold)}
+.sh h2,.day-head h2,.pool h4,.prep h3,.mood,.card h3,.frame-b h3,.pool-c b,.stay-h h4{font-family:var(--disp);font-weight:400;letter-spacing:.03em}
+.sh h2{font-size:clamp(30px,7vw,44px)}
+.sh h2::after,.day-head h2::after{content:" 🎄";font-size:.6em;vertical-align:.1em;color:inherit}
+.day-no,.dt b,.count b,.stat b{font-family:var(--latin);font-style:normal;font-weight:800}
+.day-no{font-size:clamp(60px,16vw,110px)}
+.frame-b h3 em,.slide-cap b em{font-style:normal;font-family:var(--latin);font-weight:700}
+.curator,.note,.more p,.blurb,.sh p{font-family:var(--sans)}
+.curator{font-size:15.5px;line-height:1.95;border-left:0;border-radius:18px;padding:12px 16px;background:color-mix(in srgb,var(--gold) 14%,var(--card))}
+.note{font-size:14.5px}
+.tabs button,.pill{font-weight:700}
+.tag{font-weight:700;font-size:11px;padding:1px 9px}
+.dt{border-radius:14px;border-bottom-width:4px}
+.panel,.frame,.flight,.empty,.card .ph,.pool-c .ph,.yr .ph,.ph.r0,.ph.r1,.ph.r2{border-radius:18px}
+.frame>.ph{border-radius:0}
+.go{font-weight:800}
+.hotel{margin:12px 0 0;font-size:14px}
+.hotel summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--muted)}
+.hotel summary::-webkit-details-marker{display:none}
+.hotel summary b{color:var(--red)}
+.hotel .more-t{font-size:11px;color:var(--pine);text-decoration:underline dotted}
+.hotel[open] summary .more-t{display:none}
+.hotel .hd{margin-top:8px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:40em}
+.hotel .hd p{margin:0 0 6px}
+.hotel .hd .by{font-size:12px;color:var(--muted)}
+.hotel .hd a{font-weight:700;color:var(--pine)}
+.prep{margin-top:48px}
 </style>
 </head>
 <body>
 
 <header class="hero wrap">
-  <div class="castle" aria-hidden="true"><svg viewBox="0 0 600 210" preserveAspectRatio="xMidYMax meet" fill="currentColor"><rect x="0" y="190" width="600" height="20"/><polygon points="26.5,116.80000000000001 40,76.0 53.5,116.80000000000001"/><polygon points="20.5,140.8 40,100.0 59.5,140.8"/><polygon points="14.499999999999996,164.8 40,124.0 65.5,164.8"/><polygon points="8.5,188.8 40,148.0 71.5,188.8"/><rect x="37.0" y="186.4" width="6.0" height="12.0"/><polygon points="92.0,90.4 110,36.0 128.0,90.4"/><polygon points="84.0,122.4 110,68.0 136.0,122.4"/><polygon points="76.0,154.4 110,100.0 144.0,154.4"/><polygon points="68.0,186.4 110,132.0 152.0,186.4"/><rect x="106.0" y="183.2" width="8.0" height="16.0"/><polygon points="177.4,123.4 190,86.0 202.6,123.4"/><polygon points="171.8,145.4 190,108.0 208.2,145.4"/><polygon points="166.2,167.4 190,130.0 213.8,167.4"/><polygon points="160.6,189.4 190,152.0 219.4,189.4"/><rect x="187.2" y="187.2" width="5.6000000000000005" height="11.0"/><polygon points="239.75,73.9 260,11.0 280.25,73.9"/><polygon points="230.75,110.9 260,48.0 289.25,110.9"/><polygon points="221.75,147.9 260,85.0 298.25,147.9"/><polygon points="212.75,184.9 260,122.0 307.25,184.9"/><rect x="255.5" y="181.2" width="9.0" height="18.5"/><polygon points="325.15,110.2 340,66.0 354.85,110.2"/><polygon points="318.55,136.2 340,92.0 361.45,136.2"/><polygon points="311.95,162.2 340,118.0 368.05,162.2"/><polygon points="305.35,188.2 340,144.0 374.65,188.2"/><rect x="336.7" y="185.6" width="6.6000000000000005" height="13.0"/><polygon points="401.1,83.80000000000001 420,26.0 438.9,83.80000000000001"/><polygon points="392.7,117.80000000000001 420,60.0 447.3,117.80000000000001"/><polygon points="384.3,151.8 420,94.0 455.7,151.8"/><polygon points="375.9,185.8 420,128.0 464.1,185.8"/><rect x="415.8" y="182.4" width="8.4" height="17.0"/><polygon points="486.95,120.1 500,81.0 513.05,120.1"/><polygon points="481.15,143.1 500,104.0 518.85,143.1"/><polygon points="475.35,166.1 500,127.0 524.65,166.1"/><polygon points="469.55,189.1 500,150.0 530.45,189.1"/><rect x="497.1" y="186.8" width="5.800000000000001" height="11.5"/><polygon points="549.25,97.0 565,46.0 580.75,97.0"/><polygon points="542.25,127.0 565,76.0 587.75,127.0"/><polygon points="535.25,157.0 565,106.0 594.75,157.0"/><polygon points="528.25,187.0 565,136.0 601.75,187.0"/><rect x="561.5" y="184.0" width="7.0" height="15.0"/></svg></div>
   <div class="hero-top mono"><span>Field Notes · No.01</span><span>12.23 — 01.01</span></div>
   <div class="hero-mid">
     <div>
@@ -412,11 +456,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 <div class="years hide" id="years"><div class="years-in" id="yearsIn"></div></div>
 
 <div class="wrap">
-  <section class="stays-wrap">
-    <div class="sh"><span class="mono">Where to sleep · 住哪</span><h2>三段住宿，三张床</h2><p>按你定好的安排：前 4 晚洛杉矶、中间 4 晚圣地亚哥、最后 1 晚回洛杉矶。下面写了从每家酒店去各处的大概车程（路况好的时候）。圣诞到跨年是旺季，建议确认订的是可免费取消的房间。</p></div>
-    <div id="stays"></div>
-  </section>
-
   <section class="prep">
     <span class="mono" style="color:var(--muted)">Checklist</span>
     <h3>出发前要订的</h3>
@@ -643,7 +682,7 @@ async function commons(q){
   for(const p of ps){const ii=p.imageinfo&&p.imageinfo[0];if(ii&&okSrc(ii.thumburl)){hit={s:ii.thumburl,f:p.title};break}}
   cache.c[q]=hit;return hit}catch(e){return null}}
 let paintH=0;const repaint=()=>{cancelAnimationFrame(paintH);paintH=requestAnimationFrame(()=>{renderAll();slideNext(true)})};
-const ALLK=KEYS.concat(Object.keys(H));
+const ALLK=KEYS;
 async function loadPhotos(){
  let cr={};try{const r=await fetch('images/credits.json',{cache:'no-cache'});if(r.ok)cr=await r.json()}catch(e){}
  const v=encodeURIComponent((cr&&Object.keys(cr).length)||0);
@@ -813,7 +852,7 @@ function renderDay(scroll){
  const hrs=on.reduce((a,k)=>a+P[k].dur,0),LR=legRows(day,on);
  const avail=mapsFor(on);if(avail.length&&!avail.includes(mapMode))mapMode=avail[0];
  let h=`<div class="day-head"><p class="day-no">${day.no}</p><span class="mono">${day.id==='0101'?'2027.01.01':'2026.12.'+day.d} · ${day.w}${day.note?' · '+day.note:''} · ${CITY[day.city].n}</span><h2>${day.title}</h2></div>
-  <p class="curator">${day.cur}</p>${NIGHT[day.id]?`<p class="tonight">🛏 今晚住 <b>${H[stay[NIGHT[day.id]]].n}</b> <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(H[stay[NIGHT[day.id]]].q)}" target="_blank" rel="noopener">地图 ↗</a></p>`:''}
+  <p class="curator">${day.cur}</p>${NIGHT[day.id]?(hh=>`<details class="hotel"><summary>🛏 今晚住 <b>${hh.n}</b> <span class="more-t">酒店详情</span></summary><div class="hd"><p class="by">${esc(hh.a)}</p><p>${hh.d}</p><p>${hh.why}</p><p class="by">停车：${hh.pk}</p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hh.q)}" target="_blank" rel="noopener">在地图中打开 ↗</a></div></details>`)(H[stay[NIGHT[day.id]]]):''}
   <div class="stat"><span><b>${on.length}</b>站</span><span><b>${Math.round(hrs*2)/2}</b>小时停留（不含路上）</span>${on.length?`<span><b>${Math.round(LR.road/6)/10}</b>小时在路上</span>`:''}${hrs>9&&on.length>1?'<span class="warn-t">有点满，可以跳过几站</span>':''}</div>`;
  if(on.length){
   h+=`<div class="daygrid"><div class="mapcol"><div class="panels">${avail.length?`<div class="panel"><div class="panel-h"><span class="mono">Route</span>${avail.length>1?`<span class="seg">${avail.map(m=>`<button data-m="${m}">${MAPS[m].n}</button>`).join('')}</span>`:''}</div><div class="mapbox" id="map"></div></div>`:''}
@@ -858,17 +897,7 @@ function renderYears(){
 }
 
 /* ---------- where to sleep ---------- */
-const SEG=[{id:'la1',c:'la',n:'洛杉矶 4 晚',d:'12/23 – 12/27'},{id:'sd',c:'sd',n:'圣地亚哥 4 晚',d:'12/27 – 12/31'},{id:'la2',c:'la',n:'洛杉矶 1 晚',d:'12/31 – 1/1'}];
-const stay={};for(const g of SEG)stay[g.id]=Object.keys(H).find(k=>H[k].seg===g.id);
-function renderStays(){
- $('stays').innerHTML=SEG.map(g=>`
-  <div class="stay-city" style="--c:var(${CITY[g.c].c})"><div class="stay-h"><h4>${g.n}</h4><span class="mono">${g.d}</span></div>
-  <div class="stay-row">${[stay[g.id]].map(k=>{const h=H[k];return `<article class="stay on">
-   ${ph(k)}<span class="badge">你的安排</span><div class="stay-b"><p class="by">${esc(h.a)}</p><h5>${h.n}</h5>
-   <p>${h.d}</p><p class="note">为什么：${h.why}</p><dl class="facts"><dt>停车</dt><dd>${h.pk}</dd></dl>
-   <div class="btns"><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.q)}">地图 ↗</a></div>
-   ${IMG[k]&&!IMG[k].own?`<p class="credit">图片：<a href="${esc(IMG[k].page||fileUrl(IMG[k].f))}" target="_blank" rel="noopener">${esc([IMG[k].artist,IMG[k].lic].filter(Boolean).join(' · ')||'Wikimedia Commons')}</a>${IMG[k].approx?' · 示意':''}</p>`:''}</div></article>`}).join('')}</div></div>`).join('');
-}
+const stay={la1:'h_luskin',sd:'h_westin',la2:'h_hilton'};
 
 /* ---------- checklist ---------- */
 let done=store.get('trip-check2',{});
@@ -881,7 +910,6 @@ function renderCheck(){
 $('check').addEventListener('change',e=>{done[e.target.dataset.i]=e.target.checked;store.set('trip-check2',done);renderCheck()});
 
 function renderAll(){
- renderStays();
  $('cnt').textContent=KEYS.filter(k=>pick[k]).length;
  if(view==='mood')renderMood();else if(view==='days')renderDay(false);else renderYears();
  renderCheck()}
