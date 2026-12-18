@@ -416,6 +416,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .meal p{margin:0 0 3px}
 .meal .mt{font-family:var(--mono);color:var(--muted)}
 .meal-k{font:inherit;font-weight:700;color:inherit;background:none;border:0;border-bottom:2px solid var(--gold,#d4a020);padding:0;cursor:pointer}
+
+/* checklist: half width, grouped by time */
+.lower{display:grid;gap:28px;align-items:start}
+@media (min-width:820px){.lower{grid-template-columns:1fr 1fr;gap:36px}.lower .qa{grid-template-columns:1fr;margin-top:64px}}
+.check .grp{display:block;border-bottom:0;margin-top:14px;padding:4px 10px;border-radius:999px;background:var(--gold,#d4a020);color:#3a2a00;font-size:12px;font-weight:800;letter-spacing:.04em;width:max-content;max-width:100%}
+.check .grp:first-child{margin-top:8px}
 </style>
 </head>
 <body>
@@ -474,6 +480,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 <div class="years hide" id="years"><div class="years-in" id="yearsIn"></div></div>
 
 <div class="wrap">
+  <div class="lower">
   <section class="prep">
     <span class="mono" style="color:var(--muted)">Checklist</span>
     <h3>出发前要订的</h3>
@@ -484,6 +491,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 
   <section class="qa">
   </section>
+  </div>
 
   <footer>
     营业时间来自官网、网络和小红书笔记。节假日每年都会调整：平安夜多数场馆提前闭馆，圣诞当天大多闭馆，元旦也有不少地方不开。出发前一周请到各官网再核对一次。停车价格以现场为准。<br>
@@ -947,14 +955,18 @@ const stay={la1:'h_luskin',sd:'h_westin',la2:'h_hilton'};
 /* ---------- checklist ---------- */
 let done=store.get('trip-check2',{});
 function renderCheck(){
- const items=KEYS.filter(k=>pick[k]&&P[k].bk).map(k=>({id:k,t:P[k].bk}));
- items.unshift({id:'h-la1',t:`洛杉矶 4 晚（12/23–12/27）：${H[stay.la1].n}，确认停车费和晚到入住（12/23 约 22:30 才到）`},{id:'h-sd',t:`圣地亚哥 4 晚（12/27–12/31）：${H[stay.sd].n}，确认停车费，选可免费取消的价格`},{id:'h-la2',t:`洛杉矶 1 晚（12/31–1/1）：${H[stay.la2].n}，跨年夜房价高，确认取消规则和停车费`},{id:'car',t:'租车：LAX 取还同一地点，确认保险和 1/1 还车时间'});
- if(pick.holbox)items.push({id:'x-holbox',t:'Holbox：开门前提前半小时以上排队，周一休息'});
+ const items=KEYS.filter(k=>pick[k]&&P[k].bk).map(k=>({id:k,t:P[k].bk,g:P[k].day}));
+ items.unshift({id:'h-la1',g:'stay',t:`洛杉矶 4 晚（12/23–12/27）：${H[stay.la1].n}，确认停车费和晚到入住（12/23 约 22:30 才到）`},{id:'h-sd',g:'stay',t:`圣地亚哥 4 晚（12/27–12/31）：${H[stay.sd].n}，确认停车费，选可免费取消的价格`},{id:'h-la2',g:'stay',t:`洛杉矶 1 晚（12/31–1/1）：${H[stay.la2].n}，跨年夜房价高，确认取消规则和停车费`},{id:'car',g:'stay',t:'租车：LAX 取还同一地点，确认保险和 1/1 还车时间'});
+ if(pick.holbox)items.push({id:'x-holbox',g:'1224',t:'Holbox：开门前提前半小时以上排队，周一休息'});
  const hid=store.get('trip-todo-del',[]);
- const all=items.filter(x=>!hid.includes(x.id)).concat(store.get('trip-todo-own',[]).map(x=>({...x,own:1})));
- items.length=0;all.forEach(x=>items.push(x));
- $('check').innerHTML=items.map(x=>`<li><label><input type="checkbox" data-i="${x.id}" ${done[x.id]?'checked':''}><span>${x.own?esc(x.t):x.t}</span></label><button class="del" data-del="${x.id}" aria-label="删除">×</button></li>`).join('');
- $('prog').textContent=`${items.filter(x=>done[x.id]).length} / ${items.length}`}
+ const vis=items.filter(x=>!hid.includes(x.id));
+ const own=store.get('trip-todo-own',[]).map(x=>({...x,own:1,g:'own'}));
+ const all=vis.concat(own);
+ const order=['stay'].concat(D.map(d=>d.id),['own']);
+ const gname=g=>g==='stay'?'住宿与租车 · 先订':g==='own'?'我自己加的':dayName(g);
+ const li=x=>`<li><label><input type="checkbox" data-i="${x.id}" ${done[x.id]?'checked':''}><span>${x.own?esc(x.t):x.t}</span></label><button class="del" data-del="${x.id}" aria-label="删除">×</button></li>`;
+ $('check').innerHTML=order.map(g=>{const a=all.filter(x=>x.g===g);return a.length?`<li class="grp">${gname(g)}</li>`+a.map(li).join(''):''}).join('');
+ $('prog').textContent=`${all.filter(x=>done[x.id]).length} / ${all.length}`}
 $('check').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
  const own=store.get('trip-todo-own',[]);
  if(own.some(x=>x.id===id))store.set('trip-todo-own',own.filter(x=>x.id!==id));
