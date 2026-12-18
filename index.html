@@ -428,6 +428,22 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .check .donewrap li{display:flex;align-items:flex-start;gap:6px;border-bottom:1px solid var(--line)}
 .check .grp{display:block;border-bottom:0;margin-top:14px;padding:4px 10px;border-radius:999px;background:var(--gold,#d4a020);color:#3a2a00;font-size:12px;font-weight:800;letter-spacing:.04em;width:max-content;max-width:100%}
 .check .grp:first-child{margin-top:8px}
+
+/* not sticky dock, tighter timeline */
+.dock{position:static}
+@media (min-width:820px){.mapcol{top:12px}}
+.sheetline{margin-top:14px}
+.stop{margin-bottom:8px;gap:12px}
+.stop .dot{top:6px}
+.leg{margin-bottom:4px}
+.legtxt{margin-left:4px;font-size:12.5px;line-height:1.35}
+.frame{grid-template-columns:60px 1fr;border-radius:12px}
+.frame-b{padding:6px 10px 7px}
+.frame-b h3{font-size:15.5px;line-height:1.3;margin:0}
+.frame-b .by{font-size:11.5px;line-height:1.3}
+.frame-row{margin-top:4px}
+.frame-row .skip{padding:2px 8px;font-size:12px}
+.legnote{margin-top:4px}
 </style>
 </head>
 <body>
@@ -674,7 +690,7 @@ const H={
 };
 const MEALS={
  '1223':{d:[{x:'20:39 落地，取完车到酒店已经 22:00 以后，建议在飞机上吃饱；到酒店后想吃夜宵，在地图里找 Westwood 一带还营业的店'}]},
- '1224':{b:[{k:'concierge',t:'8:15',x:'出发前在酒店周边吃点，或到市中心后在 Concierge / Maru 买杯咖啡'}],l:[{k:'gcm',t:'14:00',x:'Grand Central Market 边走边吃；想吃米其林海鲜就换 Holbox，Broad 和 MOCA 往后挪'}],d:[{k:'origin',t:'18:30',x:'平安夜吃烤肉，从 Row DTLA 开过去约 15 分钟（先订位，确认营业时间）'}]},
+ '1224':{b:[{k:'concierge',t:'8:15',x:'出发前在酒店周边吃点，或到市中心后在 Concierge / Maru 买杯咖啡'}],l:[{k:'gcm',t:'14:00',x:'边走边吃；想吃米其林海鲜就换 Holbox，Broad 和 MOCA 往后挪'}],d:[{k:'origin',t:'18:30',x:'平安夜吃烤肉，从 Row DTLA 开过去约 15 分钟（先订位，确认营业时间）'}]},
  '1225':{b:[{x:'7:30 出发前在酒店吃点，或带面包上路，别空着肚子进园'}],l:[{x:'在园里错开中午高峰，11:30 前后吃，用官方 app 点餐能少排队'}],d:[{x:'17:30 左右在园里吃，等烟花时不用再找饭。圣诞夜回到酒店已经 22:30 以后，附近的餐厅基本关了，别指望回去再吃'}]},
  '1226':{b:[{k:'republique',t:'8:00',x:'吃完开 10 分钟就到 Windsor 棕榈大道'}],l:[{k:'sun',t:'11:15',x:'Lake Hollywood 下来去 K-Town 吃牛肋骨汤，再往西去比佛利山'}],d:[{k:'erwa',t:'19:30',x:'Urban Light 拍完开去圣盖博吃冷锅鱼；想吃湘菜就换 Hunan Spicy Taste'},{k:'yidiandian',t:'21:15',x:'饭后买杯奶茶（Omomo / Cha Redefine / 一点点 / 霸王茶姬 任选），想吃夜宵就加炸串'}]},
  '1227':{b:[{x:'酒店早餐，9:30 出发去 Getty Villa'}],l:[{k:'innout2',t:'15:30',x:'Getty Center 里的咖啡馆先垫一口，出馆后去机场边吃 In-N-Out，吃完直接上高速往南'}],d:[{k:'italy',t:'19:30',x:'到 Westin 放完行李，走路 5 分钟去 Little Italy 吃晚饭，不用再开车'}]},
