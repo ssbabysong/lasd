@@ -5,33 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>南加州十日 · 建筑手记</title>
 <meta name="description" content="2026.12.23 – 2027.01.01 洛杉矶 · 圣地亚哥 · 洛杉矶 自驾，按心情挑地点的建筑摄影手记。">
-<meta name="theme-color" content="#F3EFE7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#12110F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF5FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1740" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://en.wikipedia.org" crossorigin>
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=ZCOOL+KuaiLe&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@500;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F3EFE7; --card:#FBF9F5; --ink:#171512; --muted:#6F695F; --line:#DCD5C8; --shade:rgba(23,21,18,.08);
-  --arch:#B4502C; --art:#BE3A68; --spot:#C98612; --coast:#2E6D9E; --night:#4D3F92; --film:#8A6A2C; --food:#56834A; --shop:#2B827C; --walk:#7A5CA8;
-  --la:#D2603C; --jt:#B98A2E; --sd:#2E79A8;
+  --paper:#EEF5FF; --card:#FFFFFF; --ink:#1B2A6B; --muted:#5B6AA0; --line:#C6D6F3; --shade:rgba(27,42,107,.14);
+  --gold:#F4B400; --gold-d:#B77F00; --royal:#2B4FC9;
+  --arch:#D6477A; --art:#8A55D6; --spot:#E59A00; --coast:#1F86D6; --night:#4D3F92; --film:#E2452B; --food:#3E9E4F; --shop:#2B827C; --walk:#0E9AA7;
+  --la:#E2452B; --jt:#B98A2E; --sd:#1F86D6;
   --serif:"Noto Serif SC","Songti SC","STSong",serif;
-  --latin:"Instrument Serif","Noto Serif SC",serif;
+  --latin:"Fredoka","Noto Sans SC",sans-serif;
+  --disp:"ZCOOL KuaiLe","Fredoka","PingFang SC",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#12110F; --card:#1C1A17; --ink:#EEE8DD; --muted:#A39B8E; --line:#34302A; --shade:rgba(0,0,0,.35);
-  --arch:#E2805C; --art:#EC7BA2; --spot:#E8B04A; --coast:#79AEDB; --night:#A897EC; --film:#D2B06E; --food:#93C383; --shop:#6CC6BE; --walk:#B79CE0;
-  --la:#EB8763; --jt:#DDB563; --sd:#73B3DD; color-scheme:dark;
+  --paper:#0E1740; --card:#17246A; --ink:#FFF3D1; --muted:#A9B6EA; --line:#2C3E92; --shade:rgba(0,0,0,.4);
+  --gold:#FFC93C; --gold-d:#FFC93C; --royal:#7FA0FF;
+  --arch:#FF7FA6; --art:#B993FF; --spot:#FFC93C; --coast:#6FC0FF; --night:#A897EC; --film:#FF8A6B; --food:#8FE09A; --shop:#6CC6BE; --walk:#5FE0E8;
+  --la:#FF8A6B; --jt:#DDB563; --sd:#6FC0FF; color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --paper:#12110F; --card:#1C1A17; --ink:#EEE8DD; --muted:#A39B8E; --line:#34302A; --shade:rgba(0,0,0,.35);
-  --arch:#E2805C; --art:#EC7BA2; --spot:#E8B04A; --coast:#79AEDB; --night:#A897EC; --film:#D2B06E; --food:#93C383; --shop:#6CC6BE; --walk:#B79CE0;
-  --la:#EB8763; --jt:#DDB563; --sd:#73B3DD; color-scheme:dark;
+  --paper:#0E1740; --card:#17246A; --ink:#FFF3D1; --muted:#A9B6EA; --line:#2C3E92; --shade:rgba(0,0,0,.4);
+  --gold:#FFC93C; --gold-d:#FFC93C; --royal:#7FA0FF;
+  --arch:#FF7FA6; --art:#B993FF; --spot:#FFC93C; --coast:#6FC0FF; --night:#A897EC; --film:#FF8A6B; --food:#8FE09A; --shop:#6CC6BE; --walk:#5FE0E8;
+  --la:#FF8A6B; --jt:#DDB563; --sd:#6FC0FF; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
@@ -278,11 +282,59 @@ footer{color:var(--muted);font-size:13px;line-height:1.85;margin:40px 0 0;paddin
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:14px;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- Disney look ---------- */
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--royal) 22%,var(--paper)) 0,var(--paper) 520px) fixed var(--paper)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.7;
+ background-image:radial-gradient(circle,color-mix(in srgb,var(--gold) 80%,transparent) 1.2px,transparent 2px),radial-gradient(circle,color-mix(in srgb,var(--royal) 45%,transparent) 1px,transparent 1.8px);
+ background-size:130px 130px,210px 210px;background-position:0 0,70px 90px}
+.hero{position:relative}
+.hero>*{position:relative;z-index:1}
+.hero>.castle{position:absolute;z-index:0;left:50%;bottom:0;transform:translateX(-50%);width:min(980px,100%);color:var(--royal);opacity:.16;pointer-events:none}
+.castle svg{display:block;width:100%;height:auto}
+.hero h1{font-family:var(--disp);font-weight:400;color:var(--ink);letter-spacing:0;text-shadow:0 4px 0 var(--gold),0 10px 24px var(--shade)}
+.hero h1 .l2{font-family:var(--disp);font-weight:400}
+.hero h1 .l2 i{font-family:var(--latin);font-style:normal;font-weight:600;font-size:.8em;color:var(--royal);text-shadow:none;white-space:nowrap}
+.hero-top{color:var(--royal)}
+.sh h2,.day-head h2,.stay-h h4,.pool h4,.prep h3{font-family:var(--disp);font-weight:400}
+.sh h2::after,.day-head h2::after{content:" ✦";color:var(--gold);font-size:.6em;vertical-align:.25em}
+.day-no{font-family:var(--latin);font-style:normal;font-weight:600;color:var(--c);text-shadow:0 5px 0 color-mix(in srgb,var(--gold) 55%,transparent)}
+.mood{font-family:var(--disp);font-weight:400}
+.mood[aria-pressed="true"]{text-decoration-color:var(--gold)}
+.route .rs b,.count b,.dt b,.stat b{font-family:var(--latin);font-weight:600}
+.route .seg-l{background:repeating-linear-gradient(90deg,var(--gold) 0 7px,transparent 7px 13px);height:3px;border-radius:2px}
+.dock{border-bottom:2px solid var(--gold)}
+.tabs{border-color:var(--royal);background:var(--card)}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--royal),color-mix(in srgb,var(--royal) 60%,var(--ink)));color:#fff;box-shadow:0 2px 0 var(--gold)}
+.dt{border-radius:12px 12px 4px 4px}
+.dt[aria-selected="true"]{background:var(--royal);color:#fff}
+.pill{border-color:var(--royal)}
+.pill[aria-pressed="true"]{background:var(--royal);border-color:var(--royal);color:#fff}
+.panel,.frame,.stay,.flight,.empty,.slide,.card .ph,.pool-c .ph,.yr .ph,.ph.r0,.ph.r1,.ph.r2{border-radius:16px}
+.sheet{border-radius:22px 22px 0 0}
+.frame>.ph,.stay>.ph{border-radius:0}
+.panel,.frame,.stay,.flight{box-shadow:0 6px 0 -3px color-mix(in srgb,var(--gold) 55%,transparent),0 10px 24px -14px var(--shade)}
+.frame.on,.stay.on{border-color:var(--royal);box-shadow:0 0 0 2px var(--royal),0 10px 24px -14px var(--shade)}
+.curator{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:0 14px 14px 0;padding:10px 14px}
+.add{background:var(--gold);color:#3A2A00}
+.add[aria-pressed="true"],.card.picked .add{background:var(--royal);color:#fff}
+.card.picked .ph{outline-color:var(--gold);outline-width:3px}
+.badge{background:var(--gold);color:#3A2A00;border-radius:999px;padding:3px 9px}
+.badge.warn{background:#C0392B;color:#fff}
+.btn.dark,.go{background:linear-gradient(135deg,var(--royal),color-mix(in srgb,var(--royal) 55%,var(--ink)));color:#fff;box-shadow:0 3px 0 var(--gold)}
+.skip{border-radius:999px}
+.tag{border-radius:999px}
+.leg.big .dot{background:var(--gold);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--royal)}
+.stays-wrap{border-top:3px dotted var(--gold)}
+.prep{border-top:3px dotted var(--gold)}
+.tonight b{color:var(--royal)}
+footer{color:var(--muted)}
 </style>
 </head>
 <body>
 
 <header class="hero wrap">
+  <div class="castle" aria-hidden="true"><svg viewBox="0 0 600 210" preserveAspectRatio="xMidYMax meet" fill="currentColor"><rect x="30" y="160" width="540" height="50"/><rect x="262" y="76" width="76" height="134"/><polygon points="250,76 300,6 350,76"/><rect x="299" y="-8" width="2" height="16"/><polygon points="301,-6 318,0 301,6"/><rect x="188" y="108" width="46" height="102"/><polygon points="180,108 211,46 242,108"/><rect x="366" y="108" width="46" height="102"/><polygon points="358,108 389,46 420,108"/><rect x="112" y="134" width="36" height="76"/><polygon points="105,134 130,90 155,134"/><rect x="452" y="134" width="36" height="76"/><polygon points="445,134 470,90 495,134"/><rect x="60" y="146" width="28" height="64"/><polygon points="55,146 74,112 93,146"/><rect x="512" y="146" width="28" height="64"/><polygon points="507,146 526,112 545,146"/><path d="M284 210v-34a16 16 0 0 1 32 0v34z" fill="var(--paper)"/></svg></div>
   <div class="hero-top mono"><span>Field Notes · No.01</span><span>12.23 — 01.01</span></div>
   <div class="hero-mid">
     <div>
