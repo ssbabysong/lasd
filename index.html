@@ -166,13 +166,23 @@ a{color:inherit}
 .legtxt{margin-left:8px;font-size:13px;color:var(--muted);line-height:1.5}
 .legtxt b{color:var(--ink);font-weight:600}
 .leg.big .dot{width:11px;height:11px;top:4px;left:47px;background:var(--ink)}
-.frame{background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden;cursor:pointer;margin-left:8px}
+.daygrid{display:block;margin-top:20px}
+.daygrid .panels{margin-top:0}
+.tl .sheetline{margin-top:22px}
+@media (min-width:900px){
+ .daygrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+ .mapcol{position:sticky;top:calc(var(--dockh,110px) + 12px)}
+ .mapcol .panels{grid-template-columns:1fr}
+ .mapcol .mapbox svg{max-height:56vh}
+ .tl .sheetline{margin-top:0}
+}
+.frame{display:grid;grid-template-columns:84px 1fr;background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden;cursor:pointer;margin-left:8px}
 .frame.on{border-color:var(--ink)}
-.frame .ph{aspect-ratio:16/9}
-.frame-b{padding:12px 14px 14px}
+.frame>.ph{aspect-ratio:1/1;align-self:start;border-radius:0}
+.frame-b{padding:9px 12px 10px;min-width:0}
 .frame-b .by{font-size:12px;color:var(--muted);margin:0}
-.frame-b h3{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.35;margin:2px 0 0}
-.frame-b h3 em{font-style:italic;font-family:var(--latin);font-weight:400;font-size:18px;color:var(--muted);margin-left:6px}
+.frame-b h3{font-family:var(--serif);font-weight:500;font-size:17px;line-height:1.35;margin:2px 0 0}
+.frame-b h3 em{font-style:italic;font-family:var(--latin);font-weight:400;font-size:15px;color:var(--muted);margin-left:6px}
 .frame-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
 .skip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:var(--muted)}
 .tags{display:flex;gap:5px;flex-wrap:wrap}
@@ -180,12 +190,12 @@ a{color:inherit}
 .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
 .frame.on .more{grid-template-rows:1fr}
 .more>div{overflow:hidden}
-.more p{margin:10px 0 0;font-size:15px}
+.more p{margin:8px 0 0;font-size:14px}
 .note{font-family:var(--serif);font-size:16px;border-top:1px dashed var(--line);padding-top:10px}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin-top:10px}
 .facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);padding-top:3px}
 .facts dd{margin:0}
-.go{display:inline-flex;align-items:center;gap:8px;margin:6px 0 0 68px;background:var(--ink);color:var(--paper);border-radius:999px;padding:11px 18px;font-weight:600;font-size:14px;text-decoration:none}
+.go{display:inline-flex;align-items:center;gap:8px;margin:6px 0 0 60px;background:var(--ink);color:var(--paper);border-radius:999px;padding:11px 18px;font-weight:600;font-size:14px;text-decoration:none}
 .empty{border:1px dashed var(--line);padding:22px 18px;margin-top:20px;font-family:var(--serif);font-size:17px;color:var(--muted);line-height:1.8}
 .pool{margin-top:34px}
 .pool h4{font-family:var(--serif);font-weight:500;font-size:20px;margin:0 0 10px}
@@ -290,25 +300,25 @@ footer{color:var(--muted);font-size:13px;line-height:1.85;margin:40px 0 0;paddin
     </div>
     <figure class="slide" id="slide" style="margin:0"></figure>
   </div>
-  <div class="mono" style="color:var(--muted)">↓ 先挑心情，再看每天怎么走</div>
+  <div class="mono" style="color:var(--muted)">↓ 每天从酒店出发怎么走；想换地点，去“心情”里挑</div>
 </header>
 
 <div class="dock">
   <div class="wrap">
     <div class="dock-in">
       <div class="tabs" role="tablist">
-        <button role="tab" data-v="mood" aria-selected="true">心情</button>
-        <button role="tab" data-v="days" aria-selected="false">每天</button>
+        <button role="tab" data-v="days" aria-selected="true">每天</button>
+        <button role="tab" data-v="mood" aria-selected="false">心情</button>
         <button role="tab" data-v="years" aria-selected="false">年表</button>
       </div>
       <div class="count"><b id="cnt">0</b> 站<br>已收入行程</div>
     </div>
-    <div class="ribbon hide" id="ribbon" role="tablist" aria-label="选择日期"></div>
+    <div class="ribbon" id="ribbon" role="tablist" aria-label="选择日期"></div>
   </div>
 </div>
 
 <main class="wrap">
-  <section id="v-mood">
+  <section id="v-mood" class="hide">
     <div class="sh"><span class="mono">Index · 按心情挑</span><h2>今天想看什么？</h2><p>点一个心情，挑几张喜欢的，点 + 收进行程。不一定每个都去，选中的会自动排进“每天”。</p></div>
     <div class="moods" id="moods"></div>
     <div class="filters"><div class="pills" id="cities"></div><div class="pills"><button class="pill" id="allOn">全选</button><button class="pill" id="allOff">清空</button></div></div>
@@ -316,7 +326,7 @@ footer{color:var(--muted);font-size:13px;line-height:1.85;margin:40px 0 0;paddin
     <div class="grid" id="grid"></div>
   </section>
 
-  <section id="v-days" class="hide"><div id="day"></div></section>
+  <section id="v-days"><div id="day"></div></section>
 
   <section id="v-years" class="hide">
     <div class="sh"><span class="mono">Timeline · 1827 → 2026</span><h2>一路看完两百年</h2><p>这次能看到的建筑按建成年份排开，从 1827 年的墨西哥土坯老城到 2026 年刚开的 Zumthor 新馆。实心圆点是已经收进行程的。往右滑。</p></div>
@@ -531,7 +541,7 @@ const KEYS=Object.keys(P);
 let pick=store.get('trip-pick',null)||{};
 for(const k of KEYS)if(!(k in pick))pick[k]=!!P[k].def;
 const savePick=()=>store.set('trip-pick',pick);
-let view='mood',theme=store.get('trip-theme','arch'),city='all',cur=1,sel=null,mapMode='dt',yrMine=false;
+let view='days',theme=store.get('trip-theme','arch'),city='all',cur=1,sel=null,mapMode='dt',yrMine=false;
 if(theme!=='all'&&!T[theme])theme='arch';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -746,16 +756,16 @@ function renderDay(scroll){
   <p class="curator">${day.cur}</p>${NIGHT[day.id]?`<p class="tonight">🛏 今晚住 <b>${H[stay[NIGHT[day.id]]].n}</b> <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(H[stay[NIGHT[day.id]]].q)}" target="_blank" rel="noopener">地图 ↗</a></p>`:''}
   <div class="stat"><span><b>${on.length}</b>站</span><span><b>${Math.round(hrs*2)/2}</b>小时停留（不含路上）</span>${on.length?`<span><b>${Math.round(LR.road/6)/10}</b>小时在路上</span>`:''}${hrs>9&&on.length>1?'<span class="warn-t">有点满，可以跳过几站</span>':''}</div>`;
  if(on.length){
-  h+=`<div class="panels">${avail.length?`<div class="panel"><div class="panel-h"><span class="mono">Route</span>${avail.length>1?`<span class="seg">${avail.map(m=>`<button data-m="${m}">${MAPS[m].n}</button>`).join('')}</span>`:''}</div><div class="mapbox" id="map"></div></div>`:''}
+  h+=`<div class="daygrid"><div class="mapcol"><div class="panels">${avail.length?`<div class="panel"><div class="panel-h"><span class="mono">Route</span>${avail.length>1?`<span class="seg">${avail.map(m=>`<button data-m="${m}">${MAPS[m].n}</button>`).join('')}</span>`:''}</div><div class="mapbox" id="map"></div></div>`:''}
    <div class="panel light"><div class="panel-h"><span class="mono">Light · 日出 ${fmt(SUN[day.city][0])} · 日落 ${fmt(SUN[day.city][1])}</span></div>${lightBar(on,day.city)}
-   <div class="legend"><span><i style="background:var(--spot)"></i>黄金时刻</span><span><i style="background:var(--night);opacity:.75"></i>蓝调时刻</span><span>竖线 = 每站建议到达</span></div></div></div>
-   <ol class="sheetline">`;
+   <div class="legend"><span><i style="background:var(--spot)"></i>黄金时刻</span><span><i style="background:var(--night);opacity:.75"></i>蓝调时刻</span><span>竖线 = 每站建议到达</span></div></div></div></div>
+   <div class="tl"><ol class="sheetline">`;
   h+=LR.start;
   on.forEach((k,i)=>{const p=P[k];h+=`<li class="stop" id="lb-${k}"><div class="tm">${p.t}<small>${String(i+1).padStart(2,'0')}</small></div><span class="dot"></span>
    <div class="frame${sel===k?' on':''}" data-k="${k}">${ph(k)}<div class="frame-b">${p.a?`<p class="by">${esc(p.a)}</p>`:''}<h3>${p.n}${p.y?`<em>${p.y}</em>`:''}</h3>
    <div class="frame-row">${tagHtml(p)}<button class="skip" data-k="${k}" aria-label="跳过${esc(p.n)}">跳过</button></div>
    <div class="more"><div>${p.flag?`<div class="flag">⚠︎ ${p.flag}</div>`:''}<p>${p.d}</p><p class="note">📷 ${p.sh}</p><dl class="facts"><dt>停车</dt><dd>${p.pk}</dd><dt>时间</dt><dd>${p.h}</dd>${p.bk?`<dt>预约</dt><dd>${p.bk}</dd>`:''}</dl></div></div></div></div></li>`+(LR.between[i]||'')});
-  h+=LR.end+'</ol>';const link=gm(on,hotelOf(day.from),hotelOf(day.to));if(link)h+=`<a class="go" href="${link}" target="_blank" rel="noopener">在 Google 地图打开今天的路线 ↗</a><p class="legnote">路程时间是按路况正常估的，节假日、周末和长途请多留 20–30%。</p>`;
+  h+=LR.end+'</ol>';const link=gm(on,hotelOf(day.from),hotelOf(day.to));if(link)h+=`<a class="go" href="${link}" target="_blank" rel="noopener">在 Google 地图打开今天的路线 ↗</a><p class="legnote">路程时间是按路况正常估的，节假日、周末和长途请多留 20–30%。</p>`;h+='</div></div>';
  }else h+=`<div class="empty">今天还没选任何地点。<br>从下面挑几个，或者就当休息日。</div>`;
  if(off.length)h+=`<div class="pool"><h4>今天也可以加</h4><div class="pool-row">${off.map(k=>`<div class="pool-c" data-k="${k}" role="button" tabindex="0">${ph(k)}<button class="add" data-k="${k}" aria-pressed="false" aria-label="收入${esc(P[k].n)}">+</button><b>${P[k].n}</b><span>${P[k].t} · ${P[k].tags.map(t=>T[t].n).join(' / ')}${P[k].flag?' · 日期存疑':''}</span></div>`).join('')}</div></div>`;
  el.innerHTML=h;
@@ -764,6 +774,7 @@ function renderDay(scroll){
  el.querySelectorAll('.skip').forEach(b=>b.onclick=()=>toggle(b.dataset.k,false));
  el.querySelectorAll('.pool-c').forEach(c=>c.onclick=e=>{if(e.target.closest('.add'))return;openSheet(c.dataset.k)});
  el.querySelectorAll('.pool-c .add').forEach(b=>b.onclick=e=>{e.stopPropagation();toggle(b.dataset.k,true)});
+ {const dk=document.querySelector('.dock');if(dk)document.documentElement.style.setProperty('--dockh',dk.offsetHeight+'px')}
  renderMap();if(scroll)scrollTo({top:document.querySelector('.dock').offsetTop,behavior:'smooth'});
 }
 const fmt=h=>Math.floor(h)+':'+String(Math.round(h%1*60)).padStart(2,'0');
