@@ -418,8 +418,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .meal-k{font:inherit;font-weight:700;color:inherit;background:none;border:0;border-bottom:2px solid var(--gold,#d4a020);padding:0;cursor:pointer}
 
 /* checklist: half width, grouped by time */
-.lower{display:grid;gap:28px;align-items:start}
-@media (min-width:820px){.lower{grid-template-columns:1fr 1fr;gap:36px}.lower .qa{grid-template-columns:1fr;margin-top:64px}}
+.check{columns:1}
+@media (min-width:700px){.check{columns:2;column-gap:40px}}
+.check>li{break-inside:avoid}
+.check .grp{break-after:avoid}
+.check .donewrap{display:block;margin-top:14px;border-bottom:0;break-inside:avoid}
+.check .donewrap summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:700;padding:6px 0}
+.check .donewrap ul{list-style:none;margin:0;padding:0}
+.check .donewrap li{display:flex;align-items:flex-start;gap:6px;border-bottom:1px solid var(--line)}
 .check .grp{display:block;border-bottom:0;margin-top:14px;padding:4px 10px;border-radius:999px;background:var(--gold,#d4a020);color:#3a2a00;font-size:12px;font-weight:800;letter-spacing:.04em;width:max-content;max-width:100%}
 .check .grp:first-child{margin-top:8px}
 </style>
@@ -688,6 +694,7 @@ const FOOD_LIST=['holbox','innout','republique','dayglow','sqirl','sun','origin'
 const inTheme=(k,t)=>t==='all'||(t==='food'?FOOD_LIST.includes(k):P[k].tags.includes(t));
 let pick=store.get('trip-pick',null)||{};
 for(const k of KEYS)if(!(k in pick))pick[k]=!!P[k].def;
+if(store.get('trip-pickv',0)<3){pick.innout=false;pick.republique=true;pick.italy=true;store.set('trip-pickv',3)}
 const savePick=()=>store.set('trip-pick',pick);
 let view='days',theme=store.get('trip-theme','arch'),city='all',cur=1,sel=null,mapMode='dt',yrMine=false;
 if(theme!=='all'&&!T[theme])theme='arch';
@@ -966,7 +973,10 @@ function renderCheck(){
  const order=['stay'].concat(D.map(d=>d.id),['own']);
  const gname=g=>g==='stay'?'住宿与租车 · 先订':g==='own'?'我自己加的':dayName(g);
  const li=x=>`<li><label><input type="checkbox" data-i="${x.id}" ${done[x.id]?'checked':''}><span>${x.own?esc(x.t):x.t}</span></label><button class="del" data-del="${x.id}" aria-label="删除">×</button></li>`;
- $('check').innerHTML=order.map(g=>{const a=all.filter(x=>x.g===g);return a.length?`<li class="grp">${gname(g)}</li>`+a.map(li).join(''):''}).join('');
+ const open=$('check').querySelector('.donewrap details')?.open;
+ const dn=all.filter(x=>done[x.id]);
+ $('check').innerHTML=order.map(g=>{const a=all.filter(x=>x.g===g&&!done[x.id]);return a.length?`<li class="grp">${gname(g)}</li>`+a.map(li).join(''):''}).join('')
+  +(dn.length?`<li class="donewrap"><details${open?' open':''}><summary>已完成 ${dn.length} 项</summary><ul>${dn.map(li).join('')}</ul></details></li>`:'');
  $('prog').textContent=`${all.filter(x=>done[x.id]).length} / ${all.length}`}
 $('check').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
  const own=store.get('trip-todo-own',[]);
