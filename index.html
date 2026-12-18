@@ -559,7 +559,7 @@ const CITY={la:{n:'洛杉矶',c:'--la'},sd:{n:'圣地亚哥',c:'--sd'}};
    la/dt LA map coords, mp+ll SD map (lat,lon), d desc, sh shot tip, pk parking, h hours, q maps query,
    def default picked, bk booking item, w Wikipedia title, cs Commons search, zone, sug Claude suggestion, flag warning */
 const P={
- innout:{s:'In-N-Out',n:'In-N-Out 机场店',a:'加州汉堡',k:'burger',tags:['food','spot'],day:'1223',t:'21:30',dur:.7,la:[157,201],d:'取完车就在机场边上，飞机几乎贴着头顶降落，晚上也有人专门来拍。到洛杉矶的第一口加州味道。',sh:'站在停车场边用慢门拍飞机降落的灯轨。',pk:'门口停车场',h:'通常营业到深夜，以门店为准',q:'In-N-Out Burger, 9149 S Sepulveda Blvd',def:1,cs:'In-N-Out Burger LAX Sepulveda'},
+ innout:{s:'In-N-Out',n:'In-N-Out 机场店',a:'加州汉堡',k:'burger',tags:['food','spot'],day:'1223',t:'21:30',dur:.7,la:[157,201],d:'取完车就在机场边上，飞机几乎贴着头顶降落，晚上也有人专门来拍。到洛杉矶的第一口加州味道。',sh:'站在停车场边用慢门拍飞机降落的灯轨。',pk:'门口停车场',h:'通常营业到深夜，以门店为准',q:'In-N-Out Burger, 9149 S Sepulveda Blvd',def:0,cs:'In-N-Out Burger LAX Sepulveda'},
  innout2:{s:'In-N-Out',n:'In-N-Out 机场店（出发去 SD 前）',a:'加州汉堡',k:'burger',tags:['food','spot'],day:'1227',t:'15:30',dur:.7,la:[157,201],d:'离开洛杉矶前最后一站：机场边上的 In-N-Out，Getty Center 过来约 30 分钟，吃完直接上 405 / 5 号公路往南。Double-Double 配动物式（Animal Style）薯条是经典点法。',sh:'站在停车场边拍飞机从头顶降落。',pk:'门口停车场',h:'通常 10:30 开门营业到深夜，以门店为准',q:'In-N-Out Burger, 9149 S Sepulveda Blvd, Los Angeles',def:1,cs:'In-N-Out Burger LAX Sepulveda'},
  dland:{s:'迪士尼',n:'Disneyland 迪士尼乐园',a:'Anaheim · 1313 Disneyland Dr',y:'1955',m:'睡美人城堡、主街 Main Street',k:'tower',tags:['walk'],day:'1225',t:'08:30',dur:12.5,gp:[33.8121,-117.9190],d:'圣诞当天洛杉矶大多数博物馆和餐厅都关门，迪士尼是最稳的一天：整个园区挂满圣诞装饰，城堡和主街的树晚上很好看。人也是一年里最多的，进园先去最想玩的项目，用 Lightning Lane 排队，晚上看烟花再走。想一天逛两个园可以加 California Adventure 联票。',sh:'主街尽头拍睡美人城堡，晚上等烟花时拍城堡灯光。',pk:'Mickey & Friends 停车楼，当天约 $35–40，走路或坐电车进园',h:'圣诞当天开园和烟花时间以官方 app 为准，提前一两周看',q:'Disneyland Park, 1313 Disneyland Dr, Anaheim',def:1,bk:'迪士尼乐园门票（12/25，需先选定日期，圣诞当天价格最高，提前订；想一天两个园买联票）',w:'Disneyland',cs:'Sleeping Beauty Castle Disneyland'},
  cath:{s:'大教堂',n:'天使之后主教座堂',a:'Rafael Moneo',y:'2002',m:'赭色混凝土、雪花石膏窗',k:'cath',tags:['arch'],day:'1224',t:'09:00',dur:.7,la:[269,107],dt:[240,22],d:'西班牙建筑师莫内奥的作品，几乎没有直角，光透过雪花石膏窗洒进来非常震撼。适合 10 点前其他地方还没开门时来，之后经 Grand Park 走去音乐厅。',sh:'进门后先回头，看光从石膏窗透进来的那一刻。',pk:'教堂地下停车场',h:'平安夜有弥撒，进去保持安静',q:'Cathedral of Our Lady of the Angels',def:1,w:'Cathedral_of_Our_Lady_of_the_Angels'},
@@ -640,7 +640,7 @@ const P={
 const ZW={'Silver Lake':'Silver_Lake,_Los_Angeles','Arts District':'Arts_District,_Los_Angeles','UCSD':'University_of_California,_San_Diego','La Jolla':'La_Jolla,_San_Diego','Koreatown':'Koreatown,_Los_Angeles','Miracle Mile':'Miracle_Mile,_Los_Angeles'};
 
 const D=[
- {id:'1223',to:'la1',from:'lax',d:'23',w:'周三',city:'la',no:'00',title:'开幕前夜',map:'la',cur:'晚上 8:39 落地，坐接驳车去租车点取车。机场边上就是 In-N-Out，吃完再开去 Westwood 的 UCLA Luskin 酒店，约 25 分钟。'},
+ {id:'1223',to:'la1',from:'lax',d:'23',w:'周三',city:'la',no:'00',title:'开幕前夜',map:'la',cur:'晚上 8:39 落地，坐接驳车去租车点取车。取完车直接开去 Westwood 的 UCLA Luskin 酒店，约 25 分钟。落地晚，想省事就在飞机上吃饱。'},
  {id:'1224',to:'la1',from:'la1',d:'24',w:'周四',note:'平安夜',city:'la',no:'01',title:'市中心漫步',map:'dt',cur:'按那条 DTLA citywalk 走：教堂 10 点前就开，接着是音乐厅、美术馆、缆车和老市场。车停一次，全程步行。平安夜场馆可能提前关门，越早越稳。<br>想换口味：下午跳过书店和图书馆，开 5 分钟去 Arts District 喝咖啡、逛画廊。'},
  {id:'1225',to:'la1',from:'la1',d:'25',w:'周五',note:'圣诞节',city:'la',no:'02',title:'圣诞日，迪士尼',map:'la',cur:'圣诞当天博物馆和餐厅大多关门，迪士尼是最稳的一天：7:30 前从酒店出发，约 1 小时到 Anaheim，8:30 前后进园（开园时间以官方 app 为准）。人是一年里最多的，进园先去最想玩的项目，晚上看完烟花再回酒店，回程约 1 小时。<br>想一天逛两个园：加 California Adventure 联票。'},
  {id:'1226',to:'la1',from:'la1',d:'26',w:'周六',city:'la',no:'03',title:'机位日，中午吃牛肋汤，晚上吃鱼',map:'la',cur:'早餐在 République，然后从棕榈大道和好莱坞山开始，中午去 K-Town 吃 Sun Nong Dan，下午往西到比佛利山和海边看日落，傍晚去 Urban Light 拍亮灯，晚上开去圣盖博吃二娃冷锅鱼，再买杯奶茶回酒店。<br>想慢一点：早上的棕榈大道可以换成 LACMA，或者去 Silver Lake 吃早午餐，都在“今天也可以加”里。'},
@@ -658,7 +658,7 @@ const H={
  h_hilton:{gp:[34.1397,-118.3510],seg:'la2',city:'la',n:'Hilton Los Angeles/Universal City',a:'Universal City · 555 Universal Hollywood Dr',k:'hotel',tags:['arch'],d:'在环球影城旁边。去华纳兄弟影城约 10 分钟，格里菲斯天文台约 20 分钟，Pasadena 约 25 分钟，LAX 约 35–60 分钟（看路况）。',why:'最后一晚在山谷这边，12/31 在隔壁环球影城跨年，1/1 早上去华纳也顺路。',pk:'酒店停车，费用以酒店为准',q:'Hilton Los Angeles/Universal City, 555 Universal Hollywood Dr, Universal City',cs:'Hilton Universal City'}
 };
 const MEALS={
- '1223':{d:[{k:'innout',t:'21:30',x:'取完车直接在机场边的 In-N-Out 吃，最省事'}]},
+ '1223':{d:[{x:'20:39 落地，取完车到酒店已经 22:00 以后，建议在飞机上吃饱；到酒店后想吃夜宵，在地图里找 Westwood 一带还营业的店'}]},
  '1224':{b:[{k:'concierge',t:'8:15',x:'出发前在酒店周边吃点，或到市中心后在 Concierge / Maru 买杯咖啡'}],l:[{k:'gcm',t:'14:00',x:'Grand Central Market 边走边吃；想吃米其林海鲜就换 Holbox，Broad 和 MOCA 往后挪'}],d:[{k:'origin',t:'18:30',x:'平安夜吃烤肉，从 Row DTLA 开过去约 15 分钟（先订位，确认营业时间）'}]},
  '1225':{b:[{x:'7:30 出发前在酒店吃点，或带面包上路，别空着肚子进园'}],l:[{x:'在园里错开中午高峰，11:30 前后吃，用官方 app 点餐能少排队'}],d:[{x:'17:30 左右在园里吃，等烟花时不用再找饭。圣诞夜回到酒店已经 22:30 以后，附近的餐厅基本关了，别指望回去再吃'}]},
  '1226':{b:[{k:'republique',t:'8:00',x:'吃完开 10 分钟就到 Windsor 棕榈大道'}],l:[{k:'sun',t:'11:15',x:'Lake Hollywood 下来去 K-Town 吃牛肋骨汤，再往西去比佛利山'}],d:[{k:'erwa',t:'19:30',x:'Urban Light 拍完开去圣盖博吃冷锅鱼；想吃湘菜就换 Hunan Spicy Taste'},{k:'yidiandian',t:'21:15',x:'饭后买杯奶茶（Omomo / Cha Redefine / 一点点 / 霸王茶姬 任选），想吃夜宵就加炸串'}]},
