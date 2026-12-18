@@ -452,6 +452,33 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .frame-row .tags{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:middle}
 .frame-row .tag{font-size:10px;font-weight:600;padding:0 6px;line-height:1.5}
 .frame-row .skip{position:absolute;top:6px;right:8px;padding:1px 7px;font-size:11px}
+
+/* timeline as compact rows */
+.sheetline{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:4px 14px;margin-top:14px}
+.sheetline::before{display:none}
+.sheetline>li{border-top:1px dashed var(--line);margin:0;padding:6px 0;gap:10px;grid-template-columns:44px 1fr;align-items:start}
+.sheetline>li:first-child{border-top:0}
+.sheetline .dot{display:none}
+.stop .tm{font-size:12px;padding-top:2px;text-align:left;color:var(--muted);font-weight:700}
+.stop .tm small{display:none}
+.frame{display:block;background:none;border:0;border-radius:8px;margin:0}
+.frame>.ph{display:none}
+.frame.on{box-shadow:none;background:color-mix(in srgb,var(--gold,#d4a020) 14%,transparent)}
+.frame.on>.ph{display:block;width:150px;aspect-ratio:4/3;border-radius:10px;margin:4px 0 2px 8px}
+.frame-b{padding:1px 54px 1px 6px}
+.frame.on .frame-b{padding-top:4px}
+.sheetline>li.leg{padding:1px 0;border-top:0}
+.leg.big{padding-top:4px}
+.mchip{margin-right:4px;font-size:14px}
+.mnote{grid-column:2;margin:0;padding:0 6px 2px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.mrow .mb{margin:0;font-size:13px;line-height:1.5}
+.mrow .mi{margin-right:6px;font-size:15px}
+
+.frame:not(.on) .frame-b .by{display:none}
+.frame-b h3{font-size:15px}
+.sheetline>li{padding:5px 0}
+.mnote{padding-top:0;margin-top:-2px}
+.sheetline>li.leg .legtxt{font-size:12px}
 </style>
 </head>
 <body>
@@ -698,15 +725,15 @@ const H={
  h_hilton:{gp:[34.1397,-118.3510],seg:'la2',city:'la',n:'Hilton Los Angeles/Universal City',a:'Universal City · 555 Universal Hollywood Dr',k:'hotel',tags:['arch'],d:'在环球影城旁边。去华纳兄弟影城约 10 分钟，格里菲斯天文台约 20 分钟，Pasadena 约 25 分钟，LAX 约 35–60 分钟（看路况）。',why:'最后一晚在山谷这边，12/31 在隔壁环球影城跨年，1/1 早上去华纳也顺路。',pk:'酒店停车，费用以酒店为准',q:'Hilton Los Angeles/Universal City, 555 Universal Hollywood Dr, Universal City',cs:'Hilton Universal City'}
 };
 const MEALS={
- '1223':{d:[{x:'20:39 落地，取完车到酒店已经 22:00 以后，建议在飞机上吃饱；到酒店后想吃夜宵，在地图里找 Westwood 一带还营业的店'}]},
- '1224':{b:[{x:'8:25 出发前在酒店周边吃点，上午的 USC 逛完再去吃午饭，别空着肚子'}],l:[{k:'holbox',t:'11:00',x:'USC 开车 5 分钟到 Mercado La Paloma，开门前半小时排队，周一休息，今天周四正常开。吃完再去市中心'}],d:[{k:'origin',t:'18:30',x:'平安夜吃烤肉，从 Row DTLA 开过去约 15 分钟（先订位，确认营业时间）'}]},
- '1225':{b:[{x:'7:30 出发前在酒店吃点，或带面包上路，别空着肚子进园'}],l:[{x:'在园里错开中午高峰，11:30 前后吃，用官方 app 点餐能少排队'}],d:[{x:'17:30 左右在园里吃，等烟花时不用再找饭。圣诞夜回到酒店已经 22:30 以后，附近的餐厅基本关了，别指望回去再吃'}]},
+ '1223':{d:[{t:'21:30',x:'落地 20:39，取完车到酒店已经 22:00 以后，建议在飞机上吃饱；到酒店后想吃夜宵，在地图里找 Westwood 一带还营业的店'}]},
+ '1224':{b:[{t:'08:00',x:'出发前在酒店周边吃点，上午的 USC 逛完再去吃午饭，别空着肚子'}],l:[{k:'holbox',t:'11:00',x:'USC 开车 5 分钟到 Mercado La Paloma，开门前半小时排队，周一休息，今天周四正常开。吃完再去市中心'}],d:[{k:'origin',t:'18:30',x:'平安夜吃烤肉，从 Row DTLA 开过去约 15 分钟（先订位，确认营业时间）'}]},
+ '1225':{b:[{t:'07:00',x:'出发前在酒店吃点，或带面包上路，别空着肚子进园'}],l:[{t:'12:00',x:'在园里错开中午高峰，早点吃，用官方 app 点餐能少排队'}],d:[{t:'17:30',x:'在园里吃，等烟花时不用再找饭。圣诞夜回到酒店已经 22:30 以后，附近的餐厅基本关了，别指望回去再吃'}]},
  '1226':{b:[{k:'republique',t:'8:00',x:'吃完开 10 分钟就到 Windsor 棕榈大道'}],l:[{k:'sun',t:'11:15',x:'Lake Hollywood 下来去 K-Town 吃牛肋骨汤，再往西去比佛利山'}],d:[{k:'erwa',t:'19:30',x:'Urban Light 拍完开去圣盖博吃冷锅鱼；想吃湘菜就换 Hunan Spicy Taste'},{k:'yidiandian',t:'21:15',x:'饭后买杯奶茶（Omomo / Cha Redefine / 一点点 / 霸王茶姬 任选），想吃夜宵就加炸串'}]},
- '1227':{b:[{x:'酒店早餐，9:30 出发去 Getty Villa'}],l:[{k:'innout2',t:'15:30',x:'Getty Center 里的咖啡馆先垫一口，出馆后去机场边吃 In-N-Out，吃完直接上高速往南'}],d:[{k:'italy',t:'19:30',x:'到 Westin 放完行李，走路 5 分钟去 Little Italy 吃晚饭，不用再开车'}]},
- '1228':{b:[{x:'酒店早餐，或在 Little Italy 买杯咖啡，8:30 出发去 Torrey Pines'}],l:[{k:'delmar',t:'12:00',x:'Torrey Pines 下来在 Del Mar 小镇随便吃，再去海崖步道'}],d:[{k:'mokkoji',t:'18:00',x:'Mt Soledad 看完日落往北开 20 分钟，吃一锅热的韩式涮涮锅'}]},
- '1229':{b:[{x:'酒店早餐，9:30 去 Balboa Park'}],l:[{k:'oldtown',t:'11:30',x:'Old Town 里吃墨西哥菜，边逛边吃'}],d:[{x:'Skyline 拍完回到市中心，在 Westin 周边（Little Italy / Gaslamp）挑一家走路能到的，晚上不用再开车'}]},
- '1230':{b:[{x:'酒店早餐，9:15 前出发去 Salk'}],l:[{k:'georges',t:'12:45',x:'看完海狮直接上楼吃 George’s 的屋顶午餐（先订位）'}],d:[{x:'Sunset Cliffs 日落后去 Convoy 街（Kearny Mesa）吃亚洲菜，路上也能顺路买奶茶，回酒店约 25 分钟'}]},
- '1231':{b:[{x:'8:20 出发，路上休息站买点吃的，别饿着肚子开 3 小时'}],l:[{x:'在环球影城里吃，错开 12:00–13:00；园里的餐厅要排队，用 app 点餐'}],d:[{x:'园里或 CityWalk 吃，晚上不用赶回酒店，倒数前找好位置。跨年夜餐厅很满，吃不到座位就买小食凑合'}]},
+ '1227':{b:[{t:'09:00',x:'酒店早餐，9:30 出发去 Getty Villa'}],l:[{k:'innout2',t:'15:30',x:'Getty Center 里的咖啡馆先垫一口，出馆后去机场边吃 In-N-Out，吃完直接上高速往南'}],d:[{k:'italy',t:'19:30',x:'到 Westin 放完行李，走路 5 分钟去 Little Italy 吃晚饭，不用再开车'}]},
+ '1228':{b:[{t:'08:45',x:'酒店早餐，或在 Little Italy 买杯咖啡，8:30 出发去 Torrey Pines'}],l:[{k:'delmar',t:'12:00',x:'Torrey Pines 下来在 Del Mar 小镇随便吃，再去海崖步道'}],d:[{k:'mokkoji',t:'18:00',x:'Mt Soledad 看完日落往北开 20 分钟，吃一锅热的韩式涮涮锅'}]},
+ '1229':{b:[{t:'08:45',x:'酒店早餐，9:30 去 Balboa Park'}],l:[{k:'oldtown',t:'11:30',x:'Old Town 里吃墨西哥菜，边逛边吃'}],d:[{t:'18:30',x:'Skyline 拍完回到市中心，在 Westin 周边（Little Italy / Gaslamp）挑一家走路能到的，晚上不用再开车'}]},
+ '1230':{b:[{t:'08:30',x:'酒店早餐，9:15 前出发去 Salk'}],l:[{k:'georges',t:'12:45',x:'看完海狮直接上楼吃 George’s 的屋顶午餐（先订位）'}],d:[{t:'17:45',x:'Sunset Cliffs 日落后去 Convoy 街（Kearny Mesa）吃亚洲菜，路上也能顺路买奶茶，回酒店约 25 分钟'}]},
+ '1231':{b:[{t:'09:30',x:'路上休息站买点吃的，别饿着肚子开 3 小时'}],l:[{t:'12:30',x:'在环球影城里吃，错开 12:00–13:00；园里的餐厅要排队，用 app 点餐'}],d:[{t:'19:00',x:'园里或 CityWalk 吃，晚上不用赶回酒店，倒数前找好位置。跨年夜餐厅很满，吃不到座位就买小食凑合'}]},
  '0101':{b:[{k:'portos',t:'8:30',x:'从 Hilton 开 10 分钟去买面包和咖啡，吃完再去隔壁的华纳兄弟影城；想多买几个带上飞机也行'}],l:[{k:'innout',t:'12:30',x:'13:00 出发去 LAX，路上或机场边的 In-N-Out 再吃一次，当作告别'}]}
 };
 const NIGHT={'1223':'la1','1224':'la1','1225':'la1','1226':'la1','1227':'sd','1228':'sd','1229':'sd','1230':'sd','1231':'la2'};
@@ -925,9 +952,15 @@ function legRows(day,on){
 /* ---------- day view ---------- */
 $('ribbon').innerHTML=D.map((x,i)=>`<button class="dt" role="tab" id="tab-${x.id}" aria-selected="false" style="--c:var(${CITY[x.city].c})" data-i="${i}"><b>${x.d}</b><span>${x.note||x.w}</span></button>`).join('');
 $('ribbon').addEventListener('click',e=>{const b=e.target.closest('.dt');if(b){cur=+b.dataset.i;sel=null;mapMode=D[cur].map;renderDay(true)}});
-function mealsHtml(id){const m=MEALS[id];if(!m)return '';
- const row=(ic,nm,a)=>a?`<div class="meal"><span class="mi">${ic}<small>${nm}</small></span><div>${a.map(x=>`<p>${x.t?`<b class="mt">${x.t}</b> `:''}${x.k&&P[x.k]?`<button class="meal-k" data-k="${x.k}">${esc(P[x.k].n)}</button> · `:''}${esc(x.x)}</p>`).join('')}</div></div>`:'';
- return `<div class="meals"><h4>今天吃什么</h4>${row('🥐','早',m.b)}${row('🍜','午',m.l)}${row('🍽','晚',m.d)}</div>`}
+function mealLists(id,on){const m=MEALS[id]||{},by={},rows=[];
+ const defT={b:'07:30',l:'12:30',d:'19:00'},ic={b:'🥐',l:'🍜',d:'🍽'};
+ ['b','l','d'].forEach(w=>(m[w]||[]).forEach(x=>{
+  if(x.k&&on.includes(x.k)){by[x.k]={ic:ic[w],x:x.x};return}
+  const t=x.t||defT[w],min=toMin(t.length<5?'0'+t:t);
+  let at=-1;on.forEach((k,i)=>{if(toMin(P[k].t)<=min)at=i});
+  rows.push({ic:ic[w],t:t.length<5?'0'+t:t,min,at,k:x.k,x:x.x})}));
+ return{by,rows}}
+const mealRow=m=>`<li class="stop mrow"><div class="tm">${m.t}</div><span class="dot"></span><p class="mb"><span class="mi">${m.ic}</span>${m.k&&P[m.k]?`<button class="meal-k" data-k="${m.k}">${esc(P[m.k].n)}</button> · `:''}${esc(m.x)}</p></li>`;
 function renderDay(scroll){
  const day=D[cur],el=$('day');el.style.setProperty('--c',`var(${CITY[day.city].c})`);
  document.querySelectorAll('.dt').forEach((b,i)=>b.setAttribute('aria-selected',i===cur));
@@ -937,20 +970,21 @@ function renderDay(scroll){
  const avail=mapsFor(on);if(avail.length&&!avail.includes(mapMode))mapMode=avail[0];
  let h=`<div class="day-head"><p class="day-no">${day.no}</p><span class="mono">${day.id==='0101'?'2027.01.01':'2026.12.'+day.d} · ${day.w}${day.note?' · '+day.note:''} · ${CITY[day.city].n}</span><h2>${day.title}</h2></div>
   <p class="curator">${day.cur}</p>${NIGHT[day.id]?(hh=>`<details class="hotel"><summary>🛏 今晚住 <b>${hh.n}</b> <span class="more-t">酒店详情</span></summary><div class="hd"><p class="by">${esc(hh.a)}</p><p>${hh.d}</p><p>${hh.why}</p><p class="by">停车：${hh.pk}</p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hh.q)}" target="_blank" rel="noopener">在地图中打开 ↗</a></div></details>`)(H[stay[NIGHT[day.id]]]):''}
-  ${mealsHtml(day.id)}
   <div class="stat"><span><b>${on.length}</b>站</span><span><b>${Math.round(hrs*2)/2}</b>小时停留（不含路上）</span>${on.length?`<span><b>${Math.round(LR.road/6)/10}</b>小时在路上</span>`:''}${hrs>9&&on.length>1?'<span class="warn-t">有点满，可以跳过几站</span>':''}</div>`;
  if(on.length){
   h+=`<div class="daygrid"><div class="mapcol"><div class="panels">${avail.length?`<div class="panel"><div class="panel-h"><span class="mono">Route</span>${avail.length>1?`<span class="seg">${avail.map(m=>`<button data-m="${m}">${MAPS[m].n}</button>`).join('')}</span>`:''}</div><div class="mapbox" id="map"></div></div>`:''}
    <div class="panel light"><div class="panel-h"><span class="mono">Light · 日出 ${fmt(SUN[day.city][0])} · 日落 ${fmt(SUN[day.city][1])}</span></div>${lightBar(on,day.city)}
    <div class="legend"><span><i style="background:var(--spot)"></i>黄金时刻</span><span><i style="background:var(--night);opacity:.75"></i>蓝调时刻</span><span>竖线 = 每站建议到达</span></div></div></div></div>
    <div class="tl"><ol class="sheetline">`;
-  h+=LR.start;
-  on.forEach((k,i)=>{const p=P[k];h+=`<li class="stop" id="lb-${k}"><div class="tm">${p.t}<small>${String(i+1).padStart(2,'0')}</small></div><span class="dot"></span>
-   <div class="frame${sel===k?' on':''}" data-k="${k}">${ph(k)}<div class="frame-b">${p.a?`<p class="by">${esc(p.a)}</p>`:''}<h3>${p.n}${p.y?`<em>${p.y}</em>`:''}</h3>
+  const ML=mealLists(day.id,on),startMin=toMin((LR.start.match(/\d\d:\d\d/)||['00:00'])[0]);
+  const mrows=(f)=>ML.rows.filter(f).map(mealRow).join('');
+  h+=mrows(m=>m.min<startMin)+LR.start+mrows(m=>m.min>=startMin&&m.at<0);
+  on.forEach((k,i)=>{const p=P[k],mc=ML.by[k];h+=`<li class="stop" id="lb-${k}"><div class="tm">${p.t}<small>${String(i+1).padStart(2,'0')}</small></div><span class="dot"></span>
+   <div class="frame${sel===k?' on':''}" data-k="${k}">${ph(k)}<div class="frame-b">${p.a?`<p class="by">${esc(p.a)}</p>`:''}<h3>${mc?`<span class="mchip">${mc.ic}</span>`:''}${p.n}${p.y?`<em>${p.y}</em>`:''}</h3>
    <div class="frame-row">${tagHtml(p)}<button class="skip" data-k="${k}" aria-label="跳过${esc(p.n)}">跳过</button></div>
-   <div class="more"><div>${p.flag?`<div class="flag">⚠︎ ${p.flag}</div>`:''}<p>${p.d}</p><p class="note">📷 ${p.sh}</p><dl class="facts"><dt>停车</dt><dd>${p.pk}</dd><dt>时间</dt><dd>${p.h}</dd>${p.bk?`<dt>预约</dt><dd>${p.bk}</dd>`:''}</dl></div></div></div></div></li>`+(LR.between[i]||'')});
+   <div class="more"><div>${p.flag?`<div class="flag">⚠︎ ${p.flag}</div>`:''}<p>${p.d}</p><p class="note">📷 ${p.sh}</p><dl class="facts"><dt>停车</dt><dd>${p.pk}</dd><dt>时间</dt><dd>${p.h}</dd>${p.bk?`<dt>预约</dt><dd>${p.bk}</dd>`:''}</dl></div></div></div></div>${mc?`<p class="mnote">${esc(mc.x)}</p>`:''}</li>`+mrows(m=>m.at===i)+(LR.between[i]||'')});
   h+=LR.end+'</ol>';const link=gm(on,hotelOf(day.from),hotelOf(day.to));if(link)h+=`<a class="go" href="${link}" target="_blank" rel="noopener">在 Google 地图打开今天的路线 ↗</a><p class="legnote">路程时间是按路况正常估的，节假日、周末和长途请多留 20–30%。</p>`;h+='</div></div>';
- }else h+=`<div class="empty">今天还没选任何地点。<br>从下面挑几个，或者就当休息日。</div>`;
+ }else{const ML=mealLists(day.id,[]);h+=ML.rows.length?`<div class="tl"><ol class="sheetline">${ML.rows.map(mealRow).join('')}</ol></div><div class="empty">今天还没选任何地点。从下面挑几个，或者就当休息日。</div>`:`<div class="empty">今天还没选任何地点。<br>从下面挑几个，或者就当休息日。</div>`}
  if(off.length)h+=`<div class="pool"><h4>今天也可以加</h4><div class="pool-row">${off.map(k=>`<div class="pool-c" data-k="${k}" role="button" tabindex="0">${ph(k)}<button class="add" data-k="${k}" aria-pressed="false" aria-label="收入${esc(P[k].n)}">+</button><b>${P[k].n}</b><span>${P[k].t} · ${P[k].tags.map(t=>T[t].n).join(' / ')}${P[k].flag?' · 日期存疑':''}</span></div>`).join('')}</div></div>`;
  el.innerHTML=h;
  el.querySelectorAll('.meal-k').forEach(b=>b.onclick=()=>openSheet(b.dataset.k));
