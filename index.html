@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://en.wikipedia.org" crossorigin>
 <link rel="preconnect" href="https://upload.wikimedia.org">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F7F1E6; --card:#FFFCF6; --ink:#1E2B22; --muted:#667267; --line:#DCD3BF; --shade:rgba(30,43,34,.14);
@@ -250,6 +250,13 @@ a{color:inherit}
 .check input{appearance:none;-webkit-appearance:none;flex:0 0 20px;width:20px;height:20px;border:1.5px solid var(--muted);border-radius:2px;margin:3px 0 0;display:grid;place-items:center;cursor:pointer}
 .check input:checked{background:var(--ink);border-color:var(--ink)}
 .check input:checked::after{content:"✓";color:var(--paper);font-size:13px;line-height:1}
+.check li{display:flex;align-items:flex-start;gap:6px;border-bottom:1px solid var(--line)}
+.check li label{flex:1;border-bottom:0}
+.check .del{flex:0 0 auto;border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:12px 8px;cursor:pointer;border-radius:8px}
+.check .del:hover{color:var(--red,#b3262b)}
+.addtodo{display:flex;gap:8px;margin-top:14px}
+.addtodo input{flex:1;min-width:0;font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.addtodo button{font:inherit;font-weight:700;padding:10px 16px;border:0;border-radius:12px;background:var(--ink);color:var(--paper);cursor:pointer}
 .check input:checked+span{color:var(--muted);text-decoration:line-through}
 .prog{font-family:var(--mono);color:var(--ink)}
 .qa{display:grid;gap:12px;margin-top:40px}
@@ -355,12 +362,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 @media (prefers-reduced-motion:reduce){.hero::after,body::before{animation:none}}
 
 /* ---------- compact header, cuter type ---------- */
-:root{--disp:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;--serif:"Noto Sans SC","PingFang SC",sans-serif;--latin:"Nunito","Noto Sans SC",sans-serif;--sans:"Nunito","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--mono:"Nunito","Noto Sans SC",sans-serif}
+:root{--disp:"Nunito","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--serif:"Noto Sans SC","PingFang SC",sans-serif;--latin:"Nunito","Noto Sans SC",sans-serif;--sans:"Nunito","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--mono:"Nunito","Noto Sans SC",sans-serif}
 .mono{text-transform:none;letter-spacing:.04em;font-size:12px;font-weight:700}
 .hero{min-height:0;display:block;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 16px}
 .hero-top{font-size:12px;letter-spacing:.08em;padding-bottom:8px}
 .hero-mid{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:16px 0 8px}
-.hero h1{font-family:var(--disp);font-weight:400;font-size:clamp(40px,9vw,68px);line-height:1.05;letter-spacing:.03em;text-shadow:none}
+.hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,9vw,68px);line-height:1.05;letter-spacing:.03em;text-shadow:none}
 .hero h1 .l2{font-size:.4em;margin-top:.45em;letter-spacing:.04em}
 .hero h1 .l2 i{font-family:var(--latin);font-style:normal;font-weight:800;font-size:.85em}
 .route{margin-top:14px;gap:6px}
@@ -372,7 +379,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .hero>.mono:last-child{margin-top:6px;font-size:12px}
 @media (max-width:819px){.hero .slide{max-height:none;aspect-ratio:1}}
 .hero::before{background:linear-gradient(180deg,#14452D 0,#0E2E20 100%);border-bottom:4px solid var(--gold)}
-.sh h2,.day-head h2,.pool h4,.prep h3,.mood,.card h3,.frame-b h3,.pool-c b,.stay-h h4{font-family:var(--disp);font-weight:400;letter-spacing:.03em}
+.sh h2,.day-head h2,.pool h4,.prep h3,.mood,.card h3,.frame-b h3,.pool-c b,.stay-h h4{font-family:var(--disp);font-weight:700;letter-spacing:.03em}
 .sh h2{font-size:clamp(30px,7vw,44px)}
 .sh h2::after,.day-head h2::after{content:" 🎄";font-size:.6em;vertical-align:.1em;color:inherit}
 .day-no,.dt b,.count b,.stat b{font-family:var(--latin);font-style:normal;font-weight:800}
@@ -459,8 +466,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
   <section class="prep">
     <span class="mono" style="color:var(--muted)">Checklist</span>
     <h3>出发前要订的</h3>
-    <p class="sub">根据你选的地点自动生成，勾选保存在这台设备上。已完成 <span class="prog" id="prog"></span></p>
+    <p class="sub">根据你选的地点自动生成，也可以自己添加、删除，都保存在这台设备上。已完成 <span class="prog" id="prog"></span></p>
     <ul class="check" id="check"></ul>
+    <form class="addtodo" id="addtodo"><input id="todoIn" type="text" placeholder="添加自己的待办，比如：买 Disneyland 门票" maxlength="120" autocomplete="off"><button type="submit">添加</button></form>
   </section>
 
   <section class="qa">
@@ -905,8 +913,18 @@ function renderCheck(){
  const items=KEYS.filter(k=>pick[k]&&P[k].bk).map(k=>({id:k,t:P[k].bk}));
  items.unshift({id:'h-la1',t:`洛杉矶 4 晚（12/23–12/27）：${H[stay.la1].n}，确认停车费和晚到入住（12/23 约 22:30 才到）`},{id:'h-sd',t:`圣地亚哥 4 晚（12/27–12/31）：${H[stay.sd].n}，确认停车费，选可免费取消的价格`},{id:'h-la2',t:`洛杉矶 1 晚（12/31–1/1）：${H[stay.la2].n}，跨年夜房价高，确认取消规则和停车费`},{id:'car',t:'租车：LAX 取还同一地点，确认保险和 1/1 还车时间'});
  if(pick.holbox)items.push({id:'x-holbox',t:'Holbox：开门前提前半小时以上排队，周一休息'});
- $('check').innerHTML=items.map(x=>`<li><label><input type="checkbox" data-i="${x.id}" ${done[x.id]?'checked':''}><span>${x.t}</span></label></li>`).join('');
+ const hid=store.get('trip-todo-del',[]);
+ const all=items.filter(x=>!hid.includes(x.id)).concat(store.get('trip-todo-own',[]).map(x=>({...x,own:1})));
+ items.length=0;all.forEach(x=>items.push(x));
+ $('check').innerHTML=items.map(x=>`<li><label><input type="checkbox" data-i="${x.id}" ${done[x.id]?'checked':''}><span>${x.own?esc(x.t):x.t}</span></label><button class="del" data-del="${x.id}" aria-label="删除">×</button></li>`).join('');
  $('prog').textContent=`${items.filter(x=>done[x.id]).length} / ${items.length}`}
+$('check').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;
+ const own=store.get('trip-todo-own',[]);
+ if(own.some(x=>x.id===id))store.set('trip-todo-own',own.filter(x=>x.id!==id));
+ else store.set('trip-todo-del',store.get('trip-todo-del',[]).concat(id));
+ renderCheck()});
+$('addtodo').addEventListener('submit',e=>{e.preventDefault();const v=$('todoIn').value.trim();if(!v)return;
+ store.set('trip-todo-own',store.get('trip-todo-own',[]).concat({id:'u'+Date.now(),t:v}));$('todoIn').value='';renderCheck()});
 $('check').addEventListener('change',e=>{done[e.target.dataset.i]=e.target.checked;store.set('trip-check2',done);renderCheck()});
 
 function renderAll(){
