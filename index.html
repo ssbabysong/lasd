@@ -489,6 +489,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
 .wg-l>li{padding:4px 0;border-top:1px dashed var(--line)}
 .wg-l>li:first-child{border-top:0}
 .wg-l .mnote{padding-left:6px}
+
+.num{display:inline-grid;place-items:center;width:17px;height:17px;margin-right:6px;border-radius:50%;background:var(--c,#b3262b);color:#fff;font:700 10px/1 var(--sans);vertical-align:1px}
+.frame-b h3{font-size:13.5px;font-weight:700}
+.frame-b h3 em{font-size:11.5px}
+.mnote{font-size:12px}
+.wg-l>li.wl{border-top:0;padding:0 0 0 23px;font-size:11.5px;color:var(--muted)}
+.wg-l>li.wl+li{border-top:0}
 </style>
 </head>
 <body>
@@ -991,13 +998,13 @@ function renderDay(scroll){
   const ML=mealLists(day.id,on),startMin=toMin((LR.start.match(/\d\d:\d\d/)||['00:00'])[0]);
   const mrows=(f)=>ML.rows.filter(f).map(mealRow).join('');
   h+=mrows(m=>m.min<startMin)+LR.start+mrows(m=>m.min>=startMin&&m.at<0);
-  const fr=k=>{const p=P[k],mc=ML.by[k];return `<div class="frame${sel===k?' on':''}" data-k="${k}">${ph(k)}<div class="frame-b">${p.a?`<p class="by">${esc(p.a)}</p>`:''}<h3>${mc?`<span class="mchip">${mc.ic}</span>`:''}${p.n}${p.y?`<em>${p.y}</em>`:''}</h3>
+  const fr=(k,n)=>{const p=P[k],mc=ML.by[k];return `<div class="frame${sel===k?' on':''}" data-k="${k}">${ph(k)}<div class="frame-b">${p.a?`<p class="by">${esc(p.a)}</p>`:''}<h3><span class="num">${n}</span>${mc?`<span class="mchip">${mc.ic}</span>`:''}${p.n}${p.y?`<em>${p.y}</em>`:''}</h3>
    <div class="frame-row">${tagHtml(p)}<button class="skip" data-k="${k}" aria-label="跳过${esc(p.n)}">跳过</button></div>
    <div class="more"><div>${p.flag?`<div class="flag">⚠︎ ${p.flag}</div>`:''}<p>${p.d}</p><p class="note">📷 ${p.sh}</p><dl class="facts"><dt>停车</dt><dd>${p.pk}</dd><dt>时间</dt><dd>${p.h}</dd>${p.bk?`<dt>预约</dt><dd>${p.bk}</dd>`:''}</dl></div></div></div></div>${mc?`<p class="mnote">${esc(mc.x)}</p>`:''}`};
   for(let i=0;i<on.length;){let j=i;while(j<on.length-1&&LR.w[j])j++;
-   if(i===j){const k=on[i];h+=`<li class="stop" id="lb-${k}"><div class="tm">${P[k].t}</div><span class="dot"></span>${fr(k)}</li>`}
+   if(i===j){const k=on[i];h+=`<li class="stop" id="lb-${k}"><div class="tm">${P[k].t}</div><span class="dot"></span>${fr(k,i+1)}</li>`}
    else{const ks=on.slice(i,j+1);let mins=0;ks.forEach((k,x)=>{mins+=Math.round(P[k].dur*60)+(x<ks.length-1?LR.lm[i+x]:0)});
-    h+=`<li class="stop wgrp"><div class="tm">${P[ks[0]].t}</div><span class="dot"></span><div class="wg"><div class="wg-h"><b>🚶 ${grpName(ks)}</b><span>同一片区，走路逛 · ${ks.length} 站 · 约 ${Math.round(mins/30)/2} 小时</span></div><ol class="wg-l">${ks.map(k=>`<li id="lb-${k}">${fr(k)}</li>`).join('')}</ol></div></li>`}
+    h+=`<li class="stop wgrp"><div class="tm">${P[ks[0]].t}</div><span class="dot"></span><div class="wg"><div class="wg-h"><b>🚶 ${grpName(ks)}</b><span>同一片区，走路逛 · ${ks.length} 站 · 约 ${Math.round(mins/30)/2} 小时</span></div><ol class="wg-l">${ks.map((k,x)=>`<li id="lb-${k}">${fr(k,i+x+1)}</li>`+(x<ks.length-1?`<li class="wl">🚶 步行约 ${fmtMin(LR.lm[i+x])}</li>`:'')).join('')}</ol></div></li>`}
    h+=mrows(m=>m.at>=i&&m.at<=j)+(LR.between[j]||'');i=j+1}
   h+=LR.end+'</ol>';const link=gm(on,hotelOf(day.from),hotelOf(day.to));if(link)h+=`<a class="go" href="${link}" target="_blank" rel="noopener">在 Google 地图打开今天的路线 ↗</a><p class="legnote">路程时间是按路况正常估的，节假日、周末和长途请多留 20–30%。</p>`;h+='</div></div>';
  }else{const ML=mealLists(day.id,[]);h+=ML.rows.length?`<div class="tl"><ol class="sheetline">${ML.rows.map(mealRow).join('')}</ol></div><div class="empty">今天还没选任何地点。从下面挑几个，或者就当休息日。</div>`:`<div class="empty">今天还没选任何地点。<br>从下面挑几个，或者就当休息日。</div>`}
