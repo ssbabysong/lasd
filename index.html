@@ -15,7 +15,7 @@
 <style>
 :root{
   --paper:#F3EFE7; --card:#FBF9F5; --ink:#171512; --muted:#6F695F; --line:#DCD5C8; --shade:rgba(23,21,18,.08);
-  --arch:#B4502C; --art:#BE3A68; --spot:#C98612; --coast:#2E6D9E; --night:#4D3F92; --film:#8A6A2C; --food:#56834A; --shop:#2B827C;
+  --arch:#B4502C; --art:#BE3A68; --spot:#C98612; --coast:#2E6D9E; --night:#4D3F92; --film:#8A6A2C; --food:#56834A; --shop:#2B827C; --walk:#7A5CA8;
   --la:#D2603C; --jt:#B98A2E; --sd:#2E79A8;
   --serif:"Noto Serif SC","Songti SC","STSong",serif;
   --latin:"Instrument Serif","Noto Serif SC",serif;
@@ -25,12 +25,12 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#12110F; --card:#1C1A17; --ink:#EEE8DD; --muted:#A39B8E; --line:#34302A; --shade:rgba(0,0,0,.35);
-  --arch:#E2805C; --art:#EC7BA2; --spot:#E8B04A; --coast:#79AEDB; --night:#A897EC; --film:#D2B06E; --food:#93C383; --shop:#6CC6BE;
+  --arch:#E2805C; --art:#EC7BA2; --spot:#E8B04A; --coast:#79AEDB; --night:#A897EC; --film:#D2B06E; --food:#93C383; --shop:#6CC6BE; --walk:#B79CE0;
   --la:#EB8763; --jt:#DDB563; --sd:#73B3DD; color-scheme:dark;
 }}
 :root[data-theme="dark"]{
   --paper:#12110F; --card:#1C1A17; --ink:#EEE8DD; --muted:#A39B8E; --line:#34302A; --shade:rgba(0,0,0,.35);
-  --arch:#E2805C; --art:#EC7BA2; --spot:#E8B04A; --coast:#79AEDB; --night:#A897EC; --film:#D2B06E; --food:#93C383; --shop:#6CC6BE;
+  --arch:#E2805C; --art:#EC7BA2; --spot:#E8B04A; --coast:#79AEDB; --night:#A897EC; --film:#D2B06E; --food:#93C383; --shop:#6CC6BE; --walk:#B79CE0;
   --la:#EB8763; --jt:#DDB563; --sd:#73B3DD; color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -115,7 +115,7 @@ a{color:inherit}
 
 /* masonry */
 .grid{columns:2 160px;column-gap:12px;margin-top:18px}
-@media (min-width:820px){.grid{columns:3 220px;column-gap:18px}}
+@media (min-width:820px){.grid{columns:4 160px;column-gap:16px}}
 .card{break-inside:avoid;margin:0 0 16px;display:block;width:100%;text-align:left;position:relative}
 .card .ph{border-radius:2px}
 .card .ph.r0{aspect-ratio:4/5}.card .ph.r1{aspect-ratio:1/1}.card .ph.r2{aspect-ratio:3/4}
@@ -226,10 +226,10 @@ a{color:inherit}
 .stay-h h4{font-family:var(--serif);font-weight:900;font-size:22px;margin:0;border-left:4px solid var(--c);padding-left:10px}
 .stay-h .mono{color:var(--muted)}
 .stay-row{display:grid;gap:14px;margin-top:14px}
-@media (min-width:820px){.stay-row{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}
-.stay{background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden;position:relative}
+.stay{display:grid;grid-template-columns:120px 1fr;background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden;position:relative}
+@media (min-width:600px){.stay{grid-template-columns:170px 1fr}}
 .stay.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.stay .ph{aspect-ratio:16/9}
+.stay>.ph{aspect-ratio:1/1;align-self:start;border-radius:0}
 .stay-b{padding:12px 14px 16px}
 .stay-b .by{font-size:12px;color:var(--muted);margin:0}
 .stay-b h5{font-family:var(--serif);font-weight:900;font-size:20px;margin:2px 0 6px;line-height:1.3}
@@ -425,7 +425,8 @@ const T={
  night:{n:'夜景',c:'--night',d:'天黑以后才最好看的地方。'},
  film:{n:'影视',c:'--film',d:'老友记、爱乐之城和好莱坞。'},
  food:{n:'美食',c:'--food',d:'早午餐、咖啡、市场和夜宵，一路吃过去。'},
- shop:{n:'逛街',c:'--shop',d:'买手店、香氛和设计小店，拿灵感也拿战利品。'}
+ shop:{n:'逛街',c:'--shop',d:'买手店、香氛和设计小店，拿灵感也拿战利品。'},
+ walk:{n:'Citywalk',c:'--walk',d:'一整片街区走着逛：红砖老街、老仓库改造的园区，不用赶点，边走边拍边吃。'}
 };
 const CITY={la:{n:'洛杉矶',c:'--la'},sd:{n:'圣地亚哥',c:'--sd'}};
 
@@ -445,7 +446,7 @@ const P={
  gcm:{s:'中央市场',n:'中央市场 Grand Central Market',a:'1917 年至今',y:'1917',k:'mkt',tags:['food'],day:'1224',t:'14:00',dur:.8,la:[269,107],dt:[164,214],d:'缆车下来就是。墨西哥 tacos、生蚝、鲜榨果汁、阿根廷牛肉饼，各种小吃挤在一起，适合午饭。',sh:'门口的老霓虹招牌。',pk:'市场对面有停车楼',h:'节假日营业时间请确认',q:'Grand Central Market',def:1,w:'Grand_Central_Market_(Los_Angeles)'},
  book:{s:'书店',n:'The Last Bookstore',a:'旧银行大楼改造',m:'二手书、旧金库',k:'book',tags:['art','spot'],day:'1224',t:'15:00',dur:.8,la:[269,107],dt:[150,300],d:'从市场走几个街区。门口不起眼，里面很好逛，二楼有用书搭成的拱洞隧道，二手书也多。',sh:'二楼书洞正面对称构图。',pk:'从中央市场步行约 8 分钟',h:'节假日营业时间请确认',q:'The Last Bookstore',def:1,w:'The_Last_Bookstore'},
  lib:{s:'图书馆',n:'洛杉矶中央图书馆',a:'Bertram Goodhue',y:'1926',m:'混凝土、马赛克金字塔顶、壁画',k:'lib',tags:['arch','art'],day:'1224',t:'16:00',dur:.8,la:[269,107],dt:[23,223],d:'典型 Art Deco，融合古埃及和西班牙殖民风格。圆形大厅的加州历史壁画和楼前的 Maguire 花园都值得看。',sh:'圆厅正中仰拍吊灯与天顶。',pk:'步行约 6 分钟',h:'平安夜可能提前闭馆，可与书店调换顺序',q:'Los Angeles Central Library',def:1,w:'Los_Angeles_Central_Library'},
- row:{s:'Row DTLA',n:'Row DTLA',a:'老仓库创意园区',k:'ware',tags:['spot','food'],day:'1224',t:'17:00',dur:1,la:[278,127],d:'艺术区的老工业仓库改造，白色立面和长廊很出片，园区里有不少咖啡和小店。',sh:'傍晚拍长廊的透视线。',pk:'园区停车前两小时免费',h:'商铺营业时间各不相同',q:'Row DTLA',def:0,zone:'Arts District'},
+ row:{s:'Row DTLA',n:'Row DTLA',a:'老仓库创意园区',k:'ware',tags:['walk','spot'],day:'1224',t:'17:00',dur:1,la:[278,127],d:'艺术区的老工业仓库改造，白色立面和长廊很出片，园区里有不少咖啡和小店。',sh:'傍晚拍长廊的透视线。',pk:'园区停车前两小时免费',h:'商铺营业时间各不相同',q:'Row DTLA',def:0,zone:'Arts District'},
  holbox:{s:'Holbox',lo:[11,-8,'start'],n:'Holbox',a:'Gilberto Cetina · 米其林一星',k:'taco',tags:['food'],day:'1224',t:'11:00',dur:1.5,la:[251,138],d:'藏在 Mercado La Paloma 市场里的墨西哥海鲜柜台，海鲜现开现做。选它的话把午饭改到这里，Broad 和 MOCA 挪到下午。',sh:'开门前提前半小时以上去排队，看到吧台空位可以直接去坐。',pk:'市场自带停车场，从市中心开约 10 分钟',h:'周一休息',q:'Holbox, 3655 S Grand Ave',def:0,cs:'Aguachile',ax:1},
  concierge:{s:'Concierge',zone:'Arts District',n:'Concierge Coffee',a:'来自柏林的咖啡店',k:'cup',tags:['food','spot'],day:'1224',t:'10:30',dur:.5,la:[281,118],d:'乍看像绿植店，拱形落地窗配几株绿植很出片，原木桌椅。店里有条隐秘通道通往对面的买手店。咖啡偏苦，主要是来拍。',sh:'从门外拍拱窗和绿植。',pk:'路边咪表',h:'营业时间请确认',q:'Concierge Coffee Arts District Los Angeles',def:0},
  maru:{s:'Maru',zone:'Arts District',n:'Maru Coffee',a:'日式侘寂风咖啡',k:'cup',tags:['food'],day:'1224',t:'10:30',dur:.5,la:[281,118],d:'LA 有好几家分店，这家日式侘寂风，豆子包装很清爽，可以买回去。招牌 cream latte 建议点冰的。',sh:'清水墙前的咖啡豆包装。',pk:'路边咪表',h:'营业时间请确认',q:'Maru Coffee Arts District',def:0,cs:'Maru Coffee Los Angeles',ax:1},
@@ -471,7 +472,7 @@ const P={
  universal:{s:'环球影城',n:'好莱坞环球影城',a:'Universal Studios Hollywood',k:'wb',tags:['film'],day:'1231',t:'11:00',dur:8,la:[192,28],d:'100 Universal City Plaza。在酒店隔壁，跨年夜玩到晚上。片场电车导览、哈利波特园区、超级任天堂世界、侏罗纪公园都在，热门项目排队长，先去最想玩的。跨年夜当天的营业时间、是否提前闭园和跨年活动请先查官网。',sh:'片场电车线路上的外景街，以及夜里亮灯的园区大门。',pk:'酒店走路可到，不用开车',h:'跨年夜营业时间以官网为准',q:'Universal Studios Hollywood',def:1,bk:'好莱坞环球影城门票（12/31，跨年夜价格高、可能限流，提前订；想少排队可看 Express）',w:'Universal_Studios_Hollywood',cs:'Universal Studios Hollywood entrance'},
  wb:{s:'华纳影城',lo:[0,22,'middle'],n:'华纳兄弟影城',a:'Warner Bros. Studio Tour',m:'摄影棚、片场外景街、礼品店',k:'wb',tags:['film'],day:'0101',t:'09:30',dur:3.5,la:[203,20],d:'3400 Warner Blvd, Burbank。电瓶车导览约 1 小时：老友记拍摄棚、片头沙发和喷泉，还有哈利波特和 DC 区域；Central Perk 咖啡馆和礼品店很好逛。一共约 3–3.5 小时。进场前先上厕所。',sh:'片头喷泉和橙色沙发可以慢慢拍。',pk:'影城停车场 $15 不限时',h:'圣诞当天闭馆 · 元旦是否开放、首场几点请先查官网',q:'Warner Bros. Studio Tour Hollywood, Burbank',def:1,bk:'华纳兄弟影城门票（1/1 上午，官网约 $76/人），提前一两天买',w:'Warner_Bros._Studio_Tour_Hollywood',cs:'Warner Bros. Studios Burbank water tower'},
  hunt:{s:'Huntington',lo:[8,24,'end'],n:'汉廷顿图书馆与植物园',a:'Myron Hunt & Elmer Grey',y:'1910',m:'宅邸、流芳园、日式庭园',k:'hunt',tags:['art','arch'],day:'1231',t:'13:30',dur:3,la:[373,38],d:'豪宅美术馆加上中式园林流芳园和日式庭园，时间有限就优先逛园林。从圣地亚哥开回来 17:00 闭园前赶得上，旁边就是 Pasadena。',sh:'流芳园月洞门与湖边亭子，下午侧光最柔和。',pk:'自带停车场',h:'10:00–17:00 · 周二闭馆',q:'The Huntington Library, San Marino',def:0,bk:'The Huntington 门票（12/31），需提前买',w:'Huntington_Library',cs:'Liu Fang Yuan Huntington garden'},
- pas:{s:'Pasadena',lo:[-12,-6,'end'],n:'帕萨迪纳老城',a:'Old Pasadena',y:'1886',m:'红砖、拱窗、铸铁立面',k:'pas',tags:['arch','food'],day:'1231',t:'17:00',dur:1.3,la:[346,23],d:'19 世纪末的红砖商业街，傍晚亮灯后很有氛围，在这里吃晚饭。顺路看看市政厅的穹顶。',sh:'蓝调时刻拍街角红砖楼和暖色橱窗。',pk:'老城公共停车楼',h:'商店餐厅照常营业',q:'Old Pasadena',def:0,w:'Old_Pasadena'},
+ pas:{s:'Pasadena',lo:[-12,-6,'end'],n:'帕萨迪纳老城',a:'Old Pasadena',y:'1886',m:'红砖、拱窗、铸铁立面',k:'pas',tags:['walk','arch'],day:'1231',t:'17:00',dur:1.3,la:[346,23],d:'19 世纪末的红砖商业街，傍晚亮灯后很有氛围，在这里吃晚饭。顺路看看市政厅的穹顶。',sh:'蓝调时刻拍街角红砖楼和暖色橱窗。',pk:'老城公共停车楼',h:'商店餐厅照常营业',q:'Old Pasadena',def:0,w:'Old_Pasadena'},
  parks:{s:'韩国城烤肉',zone:'Koreatown',n:'Park’s BBQ',a:'韩国城 · 韩式烤肉',k:'taco',tags:['food','night'],day:'1226',t:'19:00',dur:1.3,la:[225,110],d:'韩国城最有名的烤肉店之一，牛肉品质很好。圣诞节晚上很多餐厅不开，韩国城和中餐馆是最稳的选择，吃完 Urban Light 开回 Westwood 约 25 分钟。',sh:'炭火上的牛肋排特写。',pk:'餐厅停车场（代客泊车）',h:'节日营业时间请提前打电话确认',q:'Park’s BBQ, 955 S Vermont Ave, Los Angeles',def:0,cs:'Korean barbecue',ax:1},
  griffith:{s:'天文台',lo:[11,-4,'start'],n:'格里菲斯天文台',a:'John C. Austin & F. M. Ashley',y:'1935',m:'Art Deco、铜绿穹顶',k:'dome',tags:['arch','spot','night','film'],day:'1231',t:'19:00',dur:1.5,la:[230,48],d:'2800 E Observatory Rd。白色 Art Deco 建筑和铜绿穹顶，平台上一边是市中心夜景，一边是好莱坞招牌，《爱乐之城》的经典场景。入场免费。',sh:'西侧平台拍穹顶和城市灯海。',pk:'山顶停车 $10/小时，周末很难停，可以停山腰走上去',h:'周一闭馆 · 圣诞闭馆 · 晚上开到 22:00 · 跨年夜是否限流或提前关请先查官网',q:'Griffith Observatory',def:0,w:'Griffith_Observatory'},
  sqirl:{s:'Sqirl',zone:'Silver Lake',n:'Sqirl',a:'Silver Lake · 早午餐',k:'brunch',tags:['food'],day:'1226',t:'09:30',dur:1,la:[254,77],d:'很有自己风格的加州早午餐，招牌 ricotta toast 好吃而且不太甜。',sh:'果酱吐司俯拍。',pk:'周边路边停车',h:'早午餐时段，节假日请确认',q:'Sqirl, 720 N Virgil Ave, Los Angeles',def:0,cs:'Sqirl Los Angeles',ax:1},
@@ -530,7 +531,7 @@ const D=[
 const H={
  h_luskin:{gp:[34.0709,-118.4455],seg:'la1',city:'la',n:'UCLA Luskin Conference Center 酒店',a:'Westwood · 425 Westwood Plaza',k:'hotel',tags:['arch'],d:'在 UCLA 校园里（Westwood，在西洛杉矶，不是 West Hollywood 本身）。去 Getty Center 约 10–15 分钟，Santa Monica 和 Playa del Rey 约 20 分钟，Beverly Hills 酒店约 15 分钟，Lake Hollywood 和 Windsor 棕榈大道约 25 分钟，市中心约 30 分钟，LAX 约 25 分钟。',why:'前 4 晚的大本营，西边的海岸和两座 Getty 都近，往东去市中心要多开一会儿。',pk:'酒店 / 校园停车，费用以酒店为准',q:'UCLA Luskin Conference Center, 425 Westwood Plaza, Los Angeles',cs:'UCLA Luskin Conference Center'},
  h_westin:{gp:[32.7157,-117.1706],seg:'sd',city:'sd',n:'The Westin San Diego Bayview',a:'市中心 · 400 W Broadway',k:'city',tags:['arch'],d:'在市中心，Little Italy 走路 5 分钟，Embarcadero 海边走路可达。去 Balboa Park 和 Old Town 约 10 分钟，Coronado 约 15 分钟，Point Loma 约 20 分钟，La Jolla、Salk 和 UCSD 约 25 分钟。',why:'4 晚住在城市中间，往南往北都不会太远；12/27 到的第一晚走路就能吃晚饭。',pk:'酒店停车，费用以酒店为准',q:'The Westin San Diego Bayview, 400 W Broadway, San Diego',cs:'Westin San Diego Bayview'},
- h_hilton:{gp:[34.1397,-118.3510],seg:'la2',city:'la',n:'Hilton Los Angeles/Universal City',a:'Universal City · 555 Universal Hollywood Dr',k:'hotel',tags:['arch'],d:'在环球影城旁边。去华纳兄弟影城约 10 分钟，格里菲斯天文台约 20 分钟，Pasadena 约 25 分钟，LAX 约 35–60 分钟（看路况）。',why:'最后一晚在山谷这边，12/31 傍晚去 Pasadena 和天文台、1/1 早上去华纳都顺路。',pk:'酒店停车，费用以酒店为准',q:'Hilton Los Angeles/Universal City, 555 Universal Hollywood Dr, Universal City',cs:'Hilton Universal City'}
+ h_hilton:{gp:[34.1397,-118.3510],seg:'la2',city:'la',n:'Hilton Los Angeles/Universal City',a:'Universal City · 555 Universal Hollywood Dr',k:'hotel',tags:['arch'],d:'在环球影城旁边。去华纳兄弟影城约 10 分钟，格里菲斯天文台约 20 分钟，Pasadena 约 25 分钟，LAX 约 35–60 分钟（看路况）。',why:'最后一晚在山谷这边，12/31 在隔壁环球影城跨年，1/1 早上去华纳也顺路。',pk:'酒店停车，费用以酒店为准',q:'Hilton Los Angeles/Universal City, 555 Universal Hollywood Dr, Universal City',cs:'Hilton Universal City'}
 };
 const NIGHT={'1223':'la1','1224':'la1','1225':'la1','1226':'la1','1227':'sd','1228':'sd','1229':'sd','1230':'sd','1231':'la2'};
 const SUN={la:[6.97,16.83],sd:[6.83,16.87]};
@@ -538,6 +539,8 @@ const SUN={la:[6.97,16.83],sd:[6.83,16.87]};
 /* ---------- state ---------- */
 const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const KEYS=Object.keys(P);
+const FOOD_LIST=['holbox','innout','republique','dayglow','sqirl'];
+const inTheme=(k,t)=>t==='all'||(t==='food'?FOOD_LIST.includes(k):P[k].tags.includes(t));
 let pick=store.get('trip-pick',null)||{};
 for(const k of KEYS)if(!(k in pick))pick[k]=!!P[k].def;
 const savePick=()=>store.set('trip-pick',pick);
@@ -624,12 +627,12 @@ function toggle(k,force){pick[k]=force===undefined?!pick[k]:force;savePick();ren
 /* ---------- mood view ---------- */
 function inCity(k){return city==='all'||cityOf(k)===city}
 function renderMood(){
- const cnt=t=>KEYS.filter(k=>inCity(k)&&(t==='all'||P[k].tags.includes(t))).length;
+ const cnt=t=>KEYS.filter(k=>inCity(k)&&inTheme(k,t)).length;
  $('moods').innerHTML=Object.entries(T).map(([k,v])=>`<button class="mood" data-t="${k}" aria-pressed="${theme===k}" style="--tc:var(${v.c})">${v.n}之旅<sup>${cnt(k)}</sup></button>`).join('')+`<button class="mood" data-t="all" aria-pressed="${theme==='all'}">全部<sup>${cnt('all')}</sup></button>`;
  $('moods').querySelectorAll('.mood').forEach(b=>b.onclick=()=>{theme=b.dataset.t;store.set('trip-theme',theme);renderMood()});
  $('cities').innerHTML=[['all','全部城市'],...Object.entries(CITY).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button class="pill" data-c="${k}" aria-pressed="${city===k}">${n}</button>`).join('');
  $('cities').querySelectorAll('.pill').forEach(b=>b.onclick=()=>{city=b.dataset.c;renderMood()});
- const list=KEYS.filter(k=>inCity(k)&&(theme==='all'||P[k].tags.includes(theme)));
+ const list=KEYS.filter(k=>inCity(k)&&inTheme(k,theme));
  $('allOn').onclick=()=>{list.forEach(k=>pick[k]=true);savePick();renderAll();toast('这一组全部收入')};
  $('allOff').onclick=()=>{list.forEach(k=>pick[k]=false);savePick();renderAll();toast('这一组全部移出')};
  const on=list.filter(k=>pick[k]).length;
